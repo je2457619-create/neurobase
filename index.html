@@ -3,528 +3,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEUROBASE｜発達特性と脳の構造を読み解く — Developmental Traits &amp; Research</title>
-<meta name="description" content="NEUROBASEは、発達特性と脳の情報処理の「構造」を読み解く教育コンテンツの案内ハブです。診断・治療・医療助言は行いません。">
+<title>NEUROBASE｜脳の核心から、自分を理解する — Developmental Traits & Research</title>
+<meta name="description" content="NEUROBASE（発達障害プロジェクトベース）は、脳の仕組みと処理の核心を構造から理解するための読み物とチェックの場所です。診断・治療・医療助言は行いません。">
 <style>
-  :root{
-    --ink:#131c2b; --ink-soft:#33445c; --mut:#5b6a7d;
-    --paper:#f6f8fa; --card:#ffffff; --line:#dde4ec;
-    --teal:#0e9590; --teal-deep:#0a7370; --teal-tint:#e9f6f5;
-    --blue:#2f6df6;
-    --navy:#0a1220; --navy2:#0e1e38;
-    --amber-bg:#fff8e6; --amber-line:#ecd9a0; --amber-ink:#5c4a12;
-    --radius:16px;
-    --shadow:0 10px 30px rgba(16,28,48,.08);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;color:var(--ink);background:var(--paper);
-    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,-apple-system,sans-serif;
-    line-height:1.9;-webkit-font-smoothing:antialiased}
-  a{color:var(--blue)}
-  a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-
-  /* ---------- hero ---------- */
-  .hero{position:relative;overflow:hidden;color:#eaf1f8;
-    background:
-      radial-gradient(900px 480px at 85% -10%, rgba(20,184,166,.22), transparent 60%),
-      radial-gradient(700px 420px at 8% 110%, rgba(47,109,246,.20), transparent 60%),
-      linear-gradient(160deg,var(--navy) 0%,var(--navy2) 55%,#0d2b3a 100%)}
-  .hero-art{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
-  .hero-inner{position:relative;padding:84px 0 72px}
-  .brand-row{display:flex;align-items:center;gap:14px;margin-bottom:30px}
-  .brand-mark{flex:0 0 auto}
-  .brand-name{letter-spacing:.34em;font-size:12px;color:#bcd3e6}
-  .brand-name small{display:block;letter-spacing:.18em;font-size:10px;color:#7e97ad;margin-top:3px}
-  .hero h1{font-size:clamp(30px,5.4vw,46px);line-height:1.45;margin:0 0 18px;font-weight:700;letter-spacing:.04em}
-  .hero h1 .hl{color:#5eead4}
-  .hero .lead{max-width:660px;font-size:clamp(15px,2.4vw,17px);color:#c9d9e8;margin:0 0 30px}
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
-  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;font-weight:600;
-    padding:13px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .15s ease, box-shadow .15s ease}
-  .btn:hover{transform:translateY(-1px)}
-  .btn.primary{background:linear-gradient(135deg,#14b8a6,#0e9590);color:#04211f;box-shadow:0 8px 22px rgba(20,184,166,.35)}
-  .btn.ghost{background:rgba(255,255,255,.04);color:#eaf1f8;border-color:rgba(190,215,235,.45)}
-  .hero-note{font-size:12.5px;color:#8fa9bf;max-width:640px;margin:0}
-  .node-pulse{animation:pulse 5s ease-in-out infinite}
-  .node-pulse.d2{animation-delay:1.4s}.node-pulse.d3{animation-delay:2.6s}
-  @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto}
-    .node-pulse{animation:none}
-    .btn{transition:none}
-  }
-
-  /* ---------- sections ---------- */
-  section.block{padding:72px 0}
-  section.block.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .kicker{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.3em;color:var(--teal-deep);
-    text-transform:uppercase;margin:0 0 10px;font-weight:700}
-  .kicker::after{content:"";flex:0 0 44px;height:1px;background:var(--teal)}
-  h2{font-size:clamp(22px,3.6vw,28px);margin:0 0 14px;line-height:1.5;letter-spacing:.03em}
-  h3{font-size:17px;margin:0 0 8px;line-height:1.6}
-  p{font-size:15.5px;margin:0 0 14px}
-  .mut{color:var(--mut);font-size:13px}
-  .two-col{display:grid;gap:28px}
-  @media(min-width:760px){.two-col{grid-template-columns:1.25fr .9fr;align-items:start}}
-
-  .disc{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:12px;
-    padding:18px 20px;font-size:13.5px;color:var(--amber-ink);line-height:1.85}
-  .disc strong{color:#43370c}
-  .disc p{font-size:13.5px;margin:0 0 8px}
-  .disc p:last-child{margin:0}
-
-  .stance-points{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
-  .stance-points li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);
-    border-radius:12px;padding:14px 16px;font-size:14.5px;box-shadow:var(--shadow)}
-  .stance-points .ic{flex:0 0 auto;margin-top:3px}
-
-  /* ---------- check tool ---------- */
-  .check-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:26px 22px}
-  @media(min-width:760px){.check-card{padding:34px 36px}}
-  .q-list{display:grid;gap:10px;margin:18px 0 6px}
-  label.q{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;
-    padding:14px 16px;font-size:15px;cursor:pointer;background:#fbfcfd;transition:border-color .15s ease, background .15s ease}
-  label.q:hover{border-color:#b9c9d8}
-  label.q:has(> input:checked){border-color:var(--teal);background:var(--teal-tint)}
-  label.q input{width:20px;height:20px;margin-top:4px;flex:0 0 auto;accent-color:var(--teal-deep)}
-  label.q .qnum{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--teal-deep);
-    border:1px solid #bfe3e1;background:#fff;border-radius:999px;padding:2px 9px;margin-top:3px}
-  .check-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
-  .count-note{font-size:13.5px;color:var(--mut)}
-  .count-note strong{color:var(--teal-deep);font-size:16px}
-  #result{display:none;background:var(--teal-tint);border:1px solid #bfe3e1;border-radius:12px;
-    padding:20px 22px;margin-top:20px}
-  #result h3{color:var(--teal-deep)}
-  #result ul{margin:8px 0 12px;padding-left:20px}
-  #result li{font-size:14.5px;margin-bottom:8px}
-
-  /* ---------- readings ---------- */
-  .read-grid{display:grid;gap:18px}
-  @media(min-width:760px){.read-grid{grid-template-columns:1fr 1fr}}
-  .read-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:24px 24px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
-  .read-card .tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--teal-deep);
-    background:var(--teal-tint);border:1px solid #bfe3e1;border-radius:999px;padding:3px 11px;margin-bottom:12px}
-  .read-card p{font-size:14.5px;color:var(--ink-soft)}
-  .read-card .fig{margin:6px 0 14px}
-  .read-card .not-diag{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);
-    font-size:12.5px;color:var(--mut)}
-  .read-card .deep-link{font-size:14px;font-weight:600}
-
-  /* ---------- faq ---------- */
-  .faq-list{display:grid;gap:12px;margin-top:20px}
-  details.faq{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 20px;box-shadow:var(--shadow)}
-  details.faq summary{cursor:pointer;font-weight:700;font-size:15.5px;padding:14px 0;list-style:none;display:flex;gap:10px;align-items:baseline}
-  details.faq summary::-webkit-details-marker{display:none}
-  details.faq summary .qn{color:var(--teal-deep);font-size:12px;letter-spacing:.1em;flex:0 0 auto}
-  details.faq .ans{padding:0 0 16px;font-size:14.5px;color:var(--ink-soft)}
-  details.faq .ans p{font-size:14.5px}
-
-  /* ---------- steps / articles / connect ---------- */
-  .grid{display:grid;gap:16px}
-  @media(min-width:760px){.grid.c3{grid-template-columns:repeat(3,1fr)} .grid.c2{grid-template-columns:1fr 1fr}}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
-  .step .num{font-size:30px;font-weight:800;color:var(--teal);line-height:1;margin-bottom:10px;letter-spacing:.02em}
-  .theme-group{margin-top:26px}
-  .theme-group > h3{display:flex;align-items:center;gap:10px;font-size:16px;margin-bottom:12px}
-  .theme-group > h3 .tic{flex:0 0 auto}
-  .article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:20px 22px;box-shadow:var(--shadow);display:flex;flex-direction:column}
-  .article p{font-size:14px;color:var(--ink-soft)}
-  .article .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px}
-  .price{color:var(--teal-deep);font-weight:700;font-size:15px}
-  .article a{font-weight:600;font-size:14px;text-decoration:none}
-  .article a:hover{text-decoration:underline}
-  .connect-grid{display:grid;gap:16px}
-  @media(min-width:640px){.connect-grid{grid-template-columns:1fr 1fr}}
-  .connect-card{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);
-    border-radius:var(--radius);padding:22px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
-  .connect-card:hover{border-color:var(--teal)}
-  .connect-card .cic{flex:0 0 auto;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:var(--navy)}
-  .connect-card .cic.line{background:#06c755}
-  .connect-card strong{display:block;font-size:16px}
-  .connect-card span{font-size:13px;color:var(--mut)}
-
-  /* ---------- footer ---------- */
-  footer{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#a9bfd2;padding:52px 0 44px;font-size:13px}
-  footer .fbrand{color:#eaf1f8;letter-spacing:.28em;font-size:12px;margin-bottom:14px}
-  footer p{font-size:12.5px;color:#8fa9bf;max-width:760px}
-  footer .fnote{border-top:1px solid rgba(160,190,215,.22);margin-top:22px;padding-top:18px}
+  :root{--ink:#1c2430;--mut:#5a6572;--line:#dfe5ec;--bg:#f7f9fb;--card:#fff;--acc:#2563eb;--acc2:#0ea5a4}
+  *{box-sizing:border-box} body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.9}
+  header{background:linear-gradient(135deg,#0f2a52,#155e63);color:#fff;padding:60px 20px 48px;text-align:center}
+  header .brand{letter-spacing:.35em;font-size:12px;opacity:.85}
+  header h1{margin:12px 0 8px;font-size:32px;letter-spacing:.08em}
+  header p{margin:0 auto;max-width:620px;font-size:15px;opacity:.92}
+  main{max-width:840px;margin:0 auto;padding:28px 18px 64px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin:0 0 22px}
+  h2{font-size:20px;margin:0 0 12px;border-left:4px solid var(--acc2);padding-left:10px}
+  h3{font-size:16.5px;margin:20px 0 6px}
+  h3:first-of-type{margin-top:6px}
+  p,li{font-size:15px} .mut{color:var(--mut);font-size:13px}
+  .disc{background:#fff8e6;border:1px solid #f0dfa8;border-radius:10px;padding:14px 16px;font-size:13.5px}
+  .btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:11px 22px;border-radius:999px;font-size:15px;margin:6px 8px 0 0;border:none;cursor:pointer}
+  label.q{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px;font-size:14.5px;cursor:pointer}
+  label.q input{margin-right:8px}
+  #result{display:none;background:#eef7f7;border:1px solid #bfe3e2;border-radius:10px;padding:16px;margin-top:14px}
+  .quiet{font-size:13.5px;color:var(--mut);text-align:center}
+  footer{text-align:center;color:var(--mut);font-size:12.5px;padding:26px 16px 40px}
+  a{color:var(--acc)}
 </style>
 </head>
 <body>
-
-<!-- ================= HERO ================= -->
-<header class="hero">
-  <svg class="hero-art" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <g stroke="#3d7ea6" stroke-width="1" opacity="0.5">
-      <line x1="880" y1="90" x2="990" y2="170"/><line x1="990" y1="170" x2="930" y2="290"/>
-      <line x1="930" y1="290" x2="1060" y2="330"/><line x1="990" y1="170" x2="1105" y2="120"/>
-      <line x1="880" y1="90" x2="790" y2="180"/><line x1="790" y1="180" x2="930" y2="290"/>
-      <line x1="790" y1="180" x2="700" y2="90"/><line x1="1060" y1="330" x2="1140" y2="230"/>
-      <line x1="700" y1="90" x2="880" y2="90"/><line x1="930" y1="290" x2="840" y2="400"/>
-      <line x1="840" y1="400" x2="990" y2="440"/><line x1="1060" y1="330" x2="990" y2="440"/>
-      <line x1="120" y1="430" x2="230" y2="360"/><line x1="230" y1="360" x2="330" y2="440"/>
-      <line x1="120" y1="430" x2="90" y2="300"/>
-    </g>
-    <g fill="#7dd3fc">
-      <circle cx="880" cy="90" r="4"/><circle cx="990" cy="170" r="5" class="node-pulse"/>
-      <circle cx="930" cy="290" r="4"/><circle cx="1060" cy="330" r="5" class="node-pulse d2"/>
-      <circle cx="1105" cy="120" r="3.5"/><circle cx="790" cy="180" r="4"/>
-      <circle cx="700" cy="90" r="3.5"/><circle cx="1140" cy="230" r="3.5"/>
-      <circle cx="840" cy="400" r="4" class="node-pulse d3"/><circle cx="990" cy="440" r="3.5"/>
-      <circle cx="120" cy="430" r="3.5"/><circle cx="230" cy="360" r="4"/><circle cx="330" cy="440" r="3"/><circle cx="90" cy="300" r="3"/>
-    </g>
-    <g fill="#5eead4" opacity="0.9">
-      <circle cx="990" cy="170" r="2"/><circle cx="840" cy="400" r="2"/>
-    </g>
-  </svg>
-  <div class="wrap hero-inner">
-    <div class="brand-row">
-      <svg class="brand-mark" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-        <rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="none" stroke="#5eead4" stroke-width="2"/>
-        <circle cx="16" cy="17" r="3.4" fill="#7dd3fc"/><circle cx="31" cy="13" r="2.6" fill="#5eead4"/>
-        <circle cx="33" cy="28" r="3.4" fill="#7dd3fc"/><circle cx="18" cy="33" r="2.6" fill="#5eead4"/>
-        <path d="M18.5 19 L28.5 14.5 M20 30.5 L30.5 27 M18.8 20.2 L18.3 30.3 M34.5 16 L33.4 24.5" stroke="#5eead4" stroke-width="1.4" fill="none"/>
-      </svg>
-      <div class="brand-name">NEUROBASE<small>DEVELOPMENTAL TRAITS &amp; RESEARCH</small></div>
-    </div>
-    <h1>発達特性を、<span class="hl">「構造」</span>から読み解く。</h1>
-    <p class="lead">「なぜ普通のやり方が効かないのか」を、脳の情報処理と社会の仕組みの構造から読み解く教育コンテンツの案内ハブです。ラベルを貼る場所でも、判定をする場所でもありません。</p>
-    <div class="cta-row">
-      <a class="btn primary" href="#check">無料｜7つの視点チェック
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="btn ghost" href="#readings">構造の読み物から始める</a>
-    </div>
-    <p class="hero-note">本サイトは教育・情報提供を目的としたもので、医学的な診断・治療・助言は行いません。チェックや読み物は、ご自身を判定するためのものではありません。</p>
-  </div>
+<header>
+  <div class="brand">NEUROBASE — DEVELOPMENTAL TRAITS &amp; RESEARCH</div>
+  <h1>脳の核心から、自分を理解する</h1>
+  <p>表面の「できない」を追いかけても、核心には届きません。脳が情報をどう処理し、どこで詰まり、なぜ疲れるのか — その仕組みを構造から読み解く場所です。</p>
 </header>
-
 <main>
-<!-- ================= 01 STANCE ================= -->
-<section class="block" id="stance">
-  <div class="wrap">
-    <p class="kicker">01 — Stance</p>
-    <h2>はじめに — このサイトの立場</h2>
-    <div class="two-col">
-      <div>
-        <p>NEUROBASEは、発達特性を持つ方と、その周囲の方が「自分の情報処理の偏り」と「社会の側の仕組み」を構造として理解するための学習場所です。うまくいかない場面を「本人の問題」として片づけるのではなく、<strong>情報の入り方・処理のされ方・出力のされ方と、環境の側の要求との組み合わせ</strong>として眺め直す——それがこのサイトの基本の姿勢です。</p>
-        <p>構造として眺めると、「なぜあの場面では疲れるのか」「なぜ手順どおりが苦しいのか」といった問いに、責める言葉ではない説明の手がかりが生まれます。ここで扱うのは、あくまで一般論としての構造の説明です。特定の個人の状態を言い当てるものでも、状態を決めつけるものでもありません。</p>
-        <ul class="stance-points">
-          <li>
-            <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V6a1 1 0 0 1 1-1h13v13H5a1 1 0 0 0-1 1Zm0 0a1 1 0 0 0 1 1h13" stroke="#0a7370" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span><strong>学ぶ場所です。</strong> 構造の読み物と、傾向を言葉にするための無料チェックを用意しています。</span>
-          </li>
-          <li>
-            <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="#0a7370" stroke-width="1.8"/><path d="M6 6l12 12" stroke="#0a7370" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span><strong>判定する場所ではありません。</strong> 診断・治療・医療助言は行いません。健康や体調に関わる判断は専門家にご相談ください。</span>
-          </li>
-          <li>
-            <svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16M5 8l7-4 7 4M5 8v3a3.5 3.5 0 0 0 7 0V8M12 8v3a3.5 3.5 0 0 0 7 0V8" stroke="#0a7370" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span><strong>決めつけません。</strong> 特性の現れ方には大きな個人差があります。構造モデルがすべての人に当てはまるものではありません。</span>
-          </li>
-        </ul>
-      </div>
-      <div class="disc" role="note" aria-label="免責事項">
-        <p><strong>免責 — 必ずお読みください</strong></p>
-        <p>本サイトおよび関連コンテンツ（チェック・読み物・note記事を含む）は、発達特性と脳の情報処理に関する<strong>教育・情報提供</strong>を目的としたものです。<strong>医学的な診断・治療・助言ではありません</strong>し、特定の医薬品や治療法の選択・変更を勧めるものでもありません。</p>
-        <p>ここで示す「構造」の説明は一般論であり、特定の個人の状態を判定・断定する根拠にはなりません。体調や健康に関する判断・相談は、必ず主治医等の専門家に行ってください。</p>
-        <p>特性の現れ方には大きな個人差があり、本サイトの構造モデルがすべての人に当てはまるものではありません。</p>
-      </div>
-    </div>
+
+<section>
+  <h2>このサイトの立場</h2>
+  <p>NEUROBASE（発達障害プロジェクトベース）は、発達特性と脳の情報処理の<strong>本質</strong>を探る学習の場所です。誰かを判定したり、ラベルを貼ったりする場所ではありません。「なぜそうなるのか」の核心が見えると、自分への向き合い方が変わります。</p>
+  <div class="disc">
+    <strong>免責:</strong> 本サイトおよび関連コンテンツは、発達特性と脳の情報処理に関する教育・情報提供を目的としたものです。医学的な診断・治療・助言ではありません。特定の医薬品や治療法の選択・変更を勧めるものでもありません。体調や服薬に関する判断は、必ず主治医等の専門家にご相談ください。特性の現れ方には大きな個人差があり、本サイトの構造モデルがすべての人に当てはまるものではありません。
   </div>
 </section>
 
-<!-- ================= 02 CHECK ================= -->
-<section class="block alt" id="check">
-  <div class="wrap">
-    <p class="kicker">02 — Free Check</p>
-    <h2>無料｜7つの視点チェック</h2>
-    <p><strong>診断ではありません。</strong>日常で「引っかかり」が出やすい場面を7つの視点で眺め、自分の傾向を言葉にするための教育ツールです。当てはまるものにチェックしてください。</p>
-    <div class="check-card">
-      <form id="checkForm">
-        <div class="q-list">
-          <label class="q"><input type="checkbox" value="0"><span class="qnum">視点 1</span><span>集中できる時間帯と、急に電池が切れる時間帯の落差が大きい</span></label>
-          <label class="q"><input type="checkbox" value="1"><span class="qnum">視点 2</span><span>音・光・人の多さなど、感覚の入力が多い場面で消耗しやすい</span></label>
-          <label class="q"><input type="checkbox" value="2"><span class="qnum">視点 3</span><span>頭の中では分かっているのに、言葉や行動として「出てこない」ことがある</span></label>
-          <label class="q"><input type="checkbox" value="3"><span class="qnum">視点 4</span><span>手順が決まっている作業より、全体像が見える作業のほうが力を出せる</span></label>
-          <label class="q"><input type="checkbox" value="4"><span class="qnum">視点 5</span><span>会話の「空気を読む」要求が高い場面で、後から疲れがどっと来る</span></label>
-          <label class="q"><input type="checkbox" value="5"><span class="qnum">視点 6</span><span>興味のあることには長時間没頭できるが、切り替えが苦しい</span></label>
-          <label class="q"><input type="checkbox" value="6"><span class="qnum">視点 7</span><span>「普通はこうする」という前提が共有されない場面で、すれ違いが起きやすい</span></label>
-        </div>
-        <div class="check-meta">
-          <span class="count-note">選択中： <strong id="selCount">0</strong> / 7</span>
-          <button type="submit" class="btn primary">傾向を眺める</button>
-        </div>
-      </form>
-      <div id="result" role="status" aria-live="polite"></div>
-      <p class="mut" style="margin-top:16px">※ 結果は医学的な判定ではなく、関連する読み物を選ぶための目安です。チェックの数や組み合わせから、状態を推測したり断定したりすることはできません。入力内容はこのブラウザの中だけで処理され、送信されません。</p>
-    </div>
-  </div>
+<section>
+  <h2>脳の核心を読む</h2>
+
+  <h3>核心1｜疲労の正体 — 「頑張り」が足りないのではない</h3>
+  <p>脳は、処理のたびに「制御コスト」を払っています。周囲に合わせる、空気を読む、順序を組み立てる、感覚の入力を捌く — こうした見えない処理が積み重なると、体力とは別の「処理の疲労」が溜まります。夕方に何もできなくなるのは、意志の問題ではなく、一日の制御コストが上限に達した結果として読むことができます。疲労を根性で説明するのをやめ、コストの配分として見ることが、核心への第一歩です。</p>
+
+  <h3>核心2｜出力の詰まり — 考えているのに、出てこない</h3>
+  <p>内側で考えるネットワークと、外へ出すネットワークは別々に働きます。頭の中では完成しているのに、言葉や行動として出てこない — この断絶は「能力がない」のではなく、内省と出力の橋渡しにコストがかかる構造として説明できます。橋が細い人ほど、「分かっているのにできない」という理不尽な評価を受けやすくなります。詰まりの場所を特定できれば、責める対象は自分ではなく構造になります。</p>
+
+  <h3>核心3｜感覚と消耗 — 入力の量が、そのまま負荷になる</h3>
+  <p>音、光、人の多さ、匂い。脳に入ってくる情報の量は人によって捌ける上限が違います。上限を超えた入力は、集中以前の問題として処理系全体を圧迫します。「人が多い場所に行くと、家に帰って何もできない」は、感覚の過負荷という構造で読むと腑に落ちます。消耗の原因が分かれば、避ける・減らす・回復する、という設計が可能になります。</p>
+
+  <h3>核心4｜集中の曲線 — ピークと谷は誰にでもある</h3>
+  <p>集中力は一定ではなく、一日の中で曲線を描きます。特性のある脳では、この曲線の振れ幅が大きくなりがちです。ピークの時間に何を置き、谷の時間に何を置かないか。その配分の設計だけで、同じ一日がまるで違って見えます。「できる時間帯の自分」と「できない時間帯の自分」の落差に苦しむのは、曲線の存在を知らないまま、平らな前提で評価されているからです。</p>
 </section>
 
-<!-- ================= 03 READINGS ================= -->
-<section class="block" id="readings">
-  <div class="wrap">
-    <p class="kicker">03 — Readings</p>
-    <h2>構造を学ぶ — 読み物</h2>
-    <p>発達特性をめぐる「引っかかり」を、構造の一般論として読み解く短い読み物です。いずれも特定の個人の状態を説明したり判定したりするものではなく、場面の仕組みを眺めるための視点の紹介です。</p>
-    <div class="read-grid">
-
-      <article class="read-card">
-        <span class="tag">疲労の構造</span>
-        <h3>なぜ疲れやすいのか — 「処理コスト」で眺める</h3>
-        <div class="fig" aria-hidden="true">
-          <svg viewBox="0 0 300 74" width="100%" height="74" role="img" aria-label="入力から出力までの処理の流れ図">
-            <g font-size="11" fill="#33445c" text-anchor="middle">
-              <rect x="4" y="18" width="76" height="38" rx="9" fill="#e9f6f5" stroke="#0e9590"/>
-              <text x="42" y="42">入力</text>
-              <rect x="112" y="18" width="76" height="38" rx="9" fill="#eef3fb" stroke="#2f6df6"/>
-              <text x="150" y="42">処理</text>
-              <rect x="220" y="18" width="76" height="38" rx="9" fill="#e9f6f5" stroke="#0e9590"/>
-              <text x="258" y="42">出力</text>
-            </g>
-            <path d="M84 37h22M192 37h22" stroke="#5b6a7d" stroke-width="1.6" marker-end="none"/>
-            <path d="M102 32l6 5-6 5M208 32l6 5-6 5" stroke="#5b6a7d" stroke-width="1.6" fill="none"/>
-          </svg>
-        </div>
-        <p>人の活動は大まかに「入力（情報を受け取る）→ 処理（考える・選ぶ）→ 出力（言葉や行動にする）」の流れで捉えることができます。疲れやすさの差は、体力そのものよりも、<strong>どの段階で処理コストが高くなりやすいか</strong>の違いとして眺めると説明がつくことがあります。</p>
-        <p>たとえば、周囲の情報を広く拾う入力の仕方をしている場合、にぎやかな場面では処理する情報量そのものが増えます。また、言葉にする前の処理に時間がかかる場合、会話のような即時性が求められる場面でコストが跳ね上がります。「夕方に電池が切れる」ように感じる落差は、意志の弱さではなく、<strong>コストの高い処理が続いた結果として配分が尽きる</strong>、という構造で読むことができます。</p>
-        <p>この見方で大事なのは、疲れを「頑張り不足」と結論づけないことです。コストの出どころが見えれば、入力を減らす、処理の順番を変える、出力の形式を変えるなど、環境ややり方の側を調整する発想が生まれます。</p>
-        <p class="deep-link">深掘り： <a href="https://note.com/projectbase/n/n872c26a53b85" target="_blank" rel="noopener">『脳・社会・疲労から読み解く認知特性の構造』（note）</a></p>
-        <p class="not-diag">※ 一般論としての構造の説明です。疲労の原因はさまざまで、体調に関わる心配がある場合は専門家にご相談ください。これは診断ではありません。</p>
-      </article>
-
-      <article class="read-card">
-        <span class="tag">感覚の入力</span>
-        <h3>感覚の過敏・鈍感 — 「入力の調整」という考え方</h3>
-        <p>音・光・触感・においなどへの反応の強さは、人によって大きく異なります。同じオフィスのざわめきでも、背景として流れていく人と、一つひとつの音がはっきり届いてしまう人がいます。逆に、強い刺激でないと気づきにくい、という方向の偏りもあります。</p>
-        <p>これを構造で捉えると、感覚は「入力装置」であり、その<strong>感度の設定や、入力を選別する働きの出方</strong>に個人差がある、という話になります。入力が選別されにくい場合は情報量がそのまま処理側に届くため、消耗につながりやすくなります。気づきにくい方向の場合は、危険の察知や体調の変化に遅れて気づく、といった形で生活に影響が出ることがあります。</p>
-        <p>どちらの方向でも、「我慢が足りない」「鈍い」といった性格の問題としてではなく、<strong>入力の構造の問題</strong>として扱うと、対策は「刺激の量と質を環境側で調整する」という現実的なものになります。照明、席の位置、通知の量——調整できるのは環境の側にも多くあります。</p>
-        <p class="deep-link">入口の読み物： <a href="https://note.com/projectbase/n/n174348e42f26" target="_blank" rel="noopener">note の無料記事「はじめまして」</a></p>
-        <p class="not-diag">※ 一般論としての構造の説明です。感覚の特性を判定するものではありません。これは診断ではありません。</p>
-      </article>
-
-      <article class="read-card">
-        <span class="tag">仕事と環境</span>
-        <h3>仕事と環境の「合う・合わない」は組み合わせの問題</h3>
-        <p>同じ人が、ある職場では消耗しきっていたのに、別の環境では力を発揮する——このような例は珍しくありません。これを構造で読むと、能力の有無ではなく、<strong>特性と環境の要求との組み合わせ</strong>の問題として捉えることができます。</p>
-        <p>環境の側の要求には、たとえば「即時の口頭対応が多い」「手順が固定され裁量が小さい」「同時に複数の窓口をさばく」「暗黙の前提が多く言語化されない」などがあります。特性の側の得意・不得意と、この要求の形が噛み合うかどうかで、同じ仕事でもコストが大きく変わります。</p>
-        <p>この見方は、「向いていない」で終わらせるためのものではありません。どの要求がコストを上げているかが見えれば、業務の配分、連絡手段（口頭か文書か）、作業の順序など、<strong>調整可能な部分</strong>を具体的に探せます。合う・合わないは、人の価値ではなく組み合わせの話です。</p>
-        <p class="deep-link">深掘り： <a href="https://note.com/projectbase/n/n3b3ed17c240f" target="_blank" rel="noopener">『MBTI N型・発達N型向け S型職場サバイバル言語集』（note）</a></p>
-        <p class="not-diag">※ 一般論としての構造の説明です。特定の個人や職場の適性を判定するものではありません。これは診断ではありません。</p>
-      </article>
-
-      <article class="read-card">
-        <span class="tag">思考スタイル</span>
-        <h3>思考スタイルの違い — 処理の「順序」で眺める</h3>
-        <p>物事の理解の仕方には、人によって入り方が異なります。手順を一つずつ積み上げて全体にたどり着く進み方が合う人もいれば、まず全体像や意味のつながりを掴まないと、手順が頭に入ってこない人もいます。どちらが優れているかではなく、<strong>処理の順序の違い</strong>として捉える見方があります。</p>
-        <p>この違いは、学び方や仕事の進め方にそのまま現れます。全体像先行の処理をする人にとって、意味の分からない手順の丸暗記はコストが高く、逆に「なぜそうするのか」が分かると一気に進むことがあります。また、頭の中での処理が進んでいても、それを言葉や行動の形に変換する段階で詰まる、という出方の違いもあります。</p>
-        <p>順序の違いとして眺めると、「理解が遅い」「要領が悪い」といった評価の言葉は、「どの順序で処理しているか」という中立な説明に置き換えられます。自分の処理の順序を知ることは、学び方や頼み方を設計し直す出発点になります。</p>
-        <p class="deep-link">深掘り： <a href="https://note.com/projectbase/n/n96b37712d1ae" target="_blank" rel="noopener">『脳の処理順序から見る N型・S型・発達タイプ』（note）</a>／<a href="https://note.com/projectbase/n/ne6c61c2ca6cd" target="_blank" rel="noopener">『DMNとTPNの断絶構造』（note）</a></p>
-        <p class="not-diag">※ 一般論としての構造の説明です。思考の型を分類・判定するものではありません。これは診断ではありません。</p>
-      </article>
-
-    </div>
-  </div>
+<section>
+  <h2>7つの視点チェック</h2>
+  <p>診断ではありません。日常で「引っかかり」が出やすい場面を7つの視点で眺め、自分の傾向を言葉にするための教育ツールです。当てはまるものにチェックしてください。</p>
+  <form id="checkForm">
+    <label class="q"><input type="checkbox" value="0">集中できる時間帯と、急に電池が切れる時間帯の落差が大きい</label>
+    <label class="q"><input type="checkbox" value="1">音・光・人の多さなど、感覚の入力が多い場面で消耗しやすい</label>
+    <label class="q"><input type="checkbox" value="2">頭の中では分かっているのに、言葉や行動として「出てこない」ことがある</label>
+    <label class="q"><input type="checkbox" value="3">手順が決まっている作業より、全体像が見える作業のほうが力を出せる</label>
+    <label class="q"><input type="checkbox" value="4">会話の「空気を読む」要求が高い場面で、後から疲れがどっと来る</label>
+    <label class="q"><input type="checkbox" value="5">興味のあることには長時間没頭できるが、切り替えが苦しい</label>
+    <label class="q"><input type="checkbox" value="6">「普通はこうする」という前提が共有されない場面で、すれ違いが起きやすい</label>
+    <button type="submit" class="btn">傾向を眺める</button>
+  </form>
+  <div id="result"></div>
+  <p class="mut">※ 結果は医学的な判定ではなく、自分の傾向を眺めるための目安です。入力内容はこのブラウザの中だけで処理され、送信されません。</p>
 </section>
 
-<!-- ================= 04 FAQ ================= -->
-<section class="block alt" id="faq">
-  <div class="wrap">
-    <p class="kicker">04 — FAQ</p>
-    <h2>よくあるモヤモヤへの、構造的な答え</h2>
-    <p>よく寄せられる問いに、構造の一般論としてお答えします。いずれも特定の個人への判定や助言ではありません。</p>
-    <div class="faq-list">
-
-      <details class="faq">
-        <summary><span class="qn">Q1</span>「普通のやり方」が効かないのは、自分の努力不足なのでしょうか？</summary>
-        <div class="ans">
-          <p>構造の見方では、必ずしもそうとは言えません。「普通のやり方」は、多くの人にとって処理コストが低くなるよう設計された手順です。しかし処理の順序や入力のされ方に偏りがある場合、その手順のどこかでコストが跳ね上がり、努力の量に対して結果が出にくくなることがあります。</p>
-          <p>効かない理由を「努力」ではなく「どの段階でコストが上がっているか」で眺めると、手順の順序を変える、全体像を先に掴む、出力の形式を変えるなど、別の設計が見えてきます。努力不足と決めつける前に、構造を確認する余地がある、というのがこのサイトの立場です。</p>
-        </div>
-      </details>
-
-      <details class="faq">
-        <summary><span class="qn">Q2</span>人混みや会議のあとに、どっと疲れるのはなぜですか？</summary>
-        <div class="ans">
-          <p>一般論として、疲労は「入力の量」と「処理の要求」の掛け算で増えると捉えることができます。人混みでは感覚の入力が増え、会議では会話の内容に加えて「空気を読む」「即時に返す」といった見えない処理が同時に走ります。表に見える作業量が同じでも、裏側の処理コストが違えば、疲れ方も変わります。</p>
-          <p>「あとからどっと来る」のは、場面の最中は処理に追われて疲労に気づく余裕がなく、終わってから一気に自覚する、という形で説明できることがあります。疲れやすい場面のパターンを知ることは、予定の組み方や回復の時間を設計する手がかりになります。</p>
-        </div>
-      </details>
-
-      <details class="faq">
-        <summary><span class="qn">Q3</span>診断を受けていなくても、ここで学んでいいのですか？</summary>
-        <div class="ans">
-          <p>はい。このサイトの内容は、診断の有無に関わらず、「情報処理の構造」という一般的なテーマを学ぶための教育コンテンツです。診断名を持っているかどうかではなく、「自分の処理の偏りと、環境の要求との組み合わせを理解したい」という関心があれば、そのための読み物を用意しています。</p>
-          <p>逆に、このサイトのチェックや読み物で、診断の代わりをすることはできません。ご自身の状態について医療的な確認が必要な場合は、医療機関等の専門家にご相談ください。</p>
-        </div>
-      </details>
-
-      <details class="faq">
-        <summary><span class="qn">Q4</span>周囲に自分の特性をどう説明すればいいですか？</summary>
-        <div class="ans">
-          <p>構造の言葉を使うと、説明が「性格の告白」ではなく「処理の仕様の共有」になりやすい、という利点があります。たとえば「口頭で一度にたくさん言われると処理が追いつかないので、文書でもらえると助かる」という言い方は、特性の名前を持ち出さなくても、必要な調整を具体的に伝える形になっています。</p>
-          <p>伝える相手や場面によって適切な形は異なります。一般論としては、困りごとの一般化（「〜な人」）ではなく、場面と調整の具体化（「この場面では、こうしてもらえると進む」）に寄せるほど、実務的な話し合いにつながりやすいと言われます。</p>
-        </div>
-      </details>
-
-      <details class="faq">
-        <summary><span class="qn">Q5</span>このサイトの「構造モデル」は、科学的に確定した話なのですか？</summary>
-        <div class="ans">
-          <p>いいえ。このサイトで紹介する構造の説明は、日常の場面を理解しやすくするための<strong>教育上の見取り図</strong>です。脳や情報処理に関する研究にはさまざまな知見と議論があり、一つのモデルがすべてを説明するものではありません。</p>
-          <p>モデルは「当たっているかどうかを判定する道具」ではなく、「自分の場面を眺め直し、調整の手がかりを探す道具」として使ってください。モデルの説明とご自身の実感が合わない場合は、実感のほうを優先して構いません。</p>
-        </div>
-      </details>
-
-    </div>
-  </div>
+<section>
+  <h2>学びの進み方</h2>
+  <p>まずは上の読み物とチェックで、自分の構造の「あたり」をつけること。次に、7日間だけ自分の集中曲線と疲労の出方を記録してみてください。記録は判定のためではなく、配分を設計するための材料です。核心が見えてくると、「自分はダメだ」という物語は、「ここの構造がこうなっている」という理解に置き換わっていきます。</p>
+  <p class="quiet">長編の読み物は <a href="https://note.com/projectbase" target="_blank" rel="noopener">note</a> に置いてあります。更新は <a href="https://x.com/h3fzfc" target="_blank" rel="noopener">X</a> と <a href="https://lin.ee/XTt5vTX" target="_blank" rel="noopener">LINE</a> で静かにお知らせします。</p>
 </section>
 
-<!-- ================= 05 STEPS ================= -->
-<section class="block" id="steps">
-  <div class="wrap">
-    <p class="kicker">05 — Path</p>
-    <h2>学びの進み方</h2>
-    <div class="grid c3">
-      <div class="step">
-        <div class="num">1</div>
-        <h3>無料で読む</h3>
-        <p>note の無料記事「はじめまして」と構造の入門記事から。</p>
-        <a class="btn ghost" style="background:#fff;color:var(--teal-deep);border-color:var(--teal)" href="https://note.com/projectbase/n/n174348e42f26" target="_blank" rel="noopener">無料記事を読む</a>
-      </div>
-      <div class="step">
-        <div class="num">2</div>
-        <h3>7日実践ガイド</h3>
-        <p>自分の集中曲線と疲労の出方を7日間記録し、配分を設計し直す実践ガイド（note 記事として提供予定）。</p>
-      </div>
-      <div class="step">
-        <div class="num">3</div>
-        <h3>深掘り記事</h3>
-        <p>テーマ別の有料記事で構造を深く読み解く。購入は note 側で行います（本サイトでは決済しません）。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 06 ARTICLES ================= -->
-<section class="block alt" id="articles">
-  <div class="wrap">
-    <p class="kicker">06 — Note</p>
-    <h2>深掘り記事（note）— テーマ別</h2>
-    <p>note で公開している記事を、テーマごとに整理しました。購入・決済は note 側で行います（本サイトでは決済しません）。価格は note 側の表示が正です。</p>
-
-    <div class="theme-group">
-      <h3>
-        <svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" stroke="#0a7370" stroke-width="1.7" stroke-linejoin="round"/></svg>
-        脳と疲労の構造
-      </h3>
-      <div class="grid c2">
-        <div class="article">
-          <h3>脳・社会・疲労から読み解く認知特性の構造</h3>
-          <p>なぜ人は社会で疲れるのかを、脳と社会の両側から読む。</p>
-          <div class="foot"><span class="price">¥9,500</span><a href="https://note.com/projectbase/n/n872c26a53b85" target="_blank" rel="noopener">note で見る →</a></div>
-        </div>
-        <div class="article">
-          <h3>DMNとTPNの断絶構造</h3>
-          <p>「考えているのに出てこない」が起きる仕組み。</p>
-          <div class="foot"><span class="price">¥9,500</span><a href="https://note.com/projectbase/n/ne6c61c2ca6cd" target="_blank" rel="noopener">note で見る →</a></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="theme-group">
-      <h3>
-        <svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18V8m0 10h16M4 8l5-3 5 4 6-5" stroke="#0a7370" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        処理の順序と思考スタイル
-      </h3>
-      <div class="grid c2">
-        <div class="article">
-          <h3>脳の処理順序から見る N型・S型・発達タイプ</h3>
-          <p>違いを「情報処理の順番」という構造で捉える入門。</p>
-          <div class="foot"><span class="price">¥2,000</span><a href="https://note.com/projectbase/n/n96b37712d1ae" target="_blank" rel="noopener">note で見る →</a></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="theme-group">
-      <h3>
-        <svg class="tic" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-3.1A8 8 0 1 1 21 12Z" stroke="#0a7370" stroke-width="1.7" stroke-linejoin="round"/></svg>
-        社会・職場でのすれ違い
-      </h3>
-      <div class="grid c2">
-        <div class="article">
-          <h3>MBTI N型・発達N型向け S型職場サバイバル言語集</h3>
-          <p>評価を落とさないひと言テンプレと回避設計。</p>
-          <div class="foot"><span class="price">¥10,000</span><a href="https://note.com/projectbase/n/n3b3ed17c240f" target="_blank" rel="noopener">note で見る →</a></div>
-        </div>
-      </div>
-    </div>
-
-    <p class="mut" style="margin-top:22px">全15本の一覧と購入は <a href="https://note.com/projectbase" target="_blank" rel="noopener">note.com/projectbase</a> でご確認ください。まずは <a href="https://note.com/projectbase/n/n174348e42f26" target="_blank" rel="noopener">無料記事「はじめまして」</a> からどうぞ。</p>
-  </div>
-</section>
-
-<!-- ================= 07 CONNECT ================= -->
-<section class="block" id="connect">
-  <div class="wrap">
-    <p class="kicker">07 — Connect</p>
-    <h2>つながる</h2>
-    <p>更新情報は X と LINE でお知らせします（X は手動運用です）。</p>
-    <div class="connect-grid">
-      <a class="connect-card" href="https://x.com/h3fzfc" target="_blank" rel="noopener">
-        <span class="cic" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M17.9 3H21l-6.78 7.74L22.5 21h-6.24l-4.89-6.4L5.8 21H2.66l7.25-8.28L2.1 3h6.4l4.42 5.85L17.9 3Zm-1.1 16.13h1.73L7.7 4.77H5.85L16.8 19.13Z"/></svg>
-        </span>
-        <span><strong>X: @h3fzfc</strong><span>更新情報と短い構造メモ（手動運用）</span></span>
-      </a>
-      <a class="connect-card" href="https://lin.ee/XTt5vTX" target="_blank" rel="noopener">
-        <span class="cic line" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 3.98 3.55 7.3 8.36 7.9.33.07.77.22.88.5.09.23.06.6.03.84l-.13.78c-.04.24-.2.94.83.51 1.03-.43 5.57-3.28 7.6-5.6C21.36 14.6 22 12.9 22 11c0-4.42-4.48-8-10-8ZM8.9 13.6H6.28a.62.62 0 0 1-.62-.62V9.1c0-.34.28-.62.62-.62.34 0 .62.28.62.62v3.26h2c.34 0 .62.28.62.62 0 .34-.28.62-.62.62Zm1.9-.62c0 .34-.28.62-.62.62a.62.62 0 0 1-.62-.62V9.1c0-.34.28-.62.62-.62.34 0 .62.28.62.62v3.88Zm5.16 0c0 .27-.16.51-.41.6a.62.62 0 0 1-.66-.2l-2.06-2.75v2.35c0 .34-.28.62-.62.62a.62.62 0 0 1-.62-.62V9.1c0-.27.16-.51.41-.6.24-.09.51-.01.66.2l2.06 2.75V9.1c0-.34.28-.62.62-.62.34 0 .62.28.62.62v3.88Zm3.22-3.26h-2v.83h2c.34 0 .62.28.62.62 0 .34-.28.62-.62.62h-2v.83h2c.34 0 .62.28.62.62 0 .34-.28.62-.62.62h-2.62a.62.62 0 0 1-.62-.62V9.1c0-.34.28-.62.62-.62h2.62c.34 0 .62.28.62.62 0 .34-.28.62-.62.62Z"/></svg>
-        </span>
-        <span><strong>LINE</strong><span>新しい記事・ガイドのお知らせ</span></span>
-      </a>
-    </div>
-  </div>
-</section>
 </main>
-
-<!-- ================= FOOTER ================= -->
 <footer>
-  <div class="wrap">
-    <div class="fbrand">NEUROBASE — DEVELOPMENTAL TRAITS &amp; RESEARCH</div>
-    <p>NEUROBASE（発達障害プロジェクトベース）は、発達特性と脳の情報処理の「構造」を読み解く教育コンテンツの案内ハブです。記事の購入は note 側で行います（本サイトでは決済しません）。</p>
-    <p class="fnote">本サイトの内容は教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。ここで示す構造の説明は一般論であり、特定の個人の状態を判定・断定するものではありません。体調や健康に関する判断は、必ず主治医等の専門家にご相談ください。特性の現れ方には大きな個人差があり、本サイトの構造モデルがすべての人に当てはまるものではありません。</p>
-  </div>
+  NEUROBASE — Developmental Traits &amp; Research（発達障害プロジェクトベース）<br>
+  本サイトの内容は教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。
 </footer>
-
 <script>
 var READINGS=[
- "集中のピークと谷:「夕方に電池が切れる」のは配分の構造として読めます。深掘り記事『脳・社会・疲労から読み解く認知特性の構造』が入口です。",
- "感覚の入力と消耗: 入力を減らす環境設計は、特性理解の基本テーマです。note の構造系記事からどうぞ。",
- "出力の詰まり:「考えているのに出てこない」は DMN/TPN の断絶構造として読み解く記事があります。",
- "全体像から入る処理: 手順先行の場面で噛み合わない理由を、処理順序の構造で説明する入門記事があります。",
- "会話と空気読みのコスト: 見えない処理コストが疲労になる構造は、本サイトの中心テーマの一つです。",
- "没頭と切り替え: 過集中は弱点であると同時に、配分次第で強みになる特性です。",
- "前提のすれ違い:「普通」の前提が共有されない構造は、無料の入門記事から読めます。"
+ "集中のピークと谷: 落差は「配分の構造」として読めます。読み物の核心4（集中の曲線）からどうぞ。",
+ "感覚の入力と消耗: 入力の量そのものが負荷になる構造は、核心3（感覚と消耗）で扱っています。",
+ "出力の詰まり:「考えているのに出てこない」は、核心2（出力の詰まり）のテーマです。",
+ "全体像から入る処理: 部分の手順より全体の構造で理解する脳の癖は、弱点であると同時に読み解く力の源でもあります。",
+ "会話と空気読みのコスト: 見えない処理コストが疲労になる仕組みは、核心1（疲労の正体）で説明しています。",
+ "没頭と切り替え: 深く入れる力と、切り替えの重さは同じ構造の裏表です。",
+ "前提のすれ違い:「普通」の前提が共有されないとき、問題は個人ではなく前提の側にもあります。"
 ];
-var form=document.getElementById('checkForm');
-var selCount=document.getElementById('selCount');
-form.addEventListener('change',function(){
-  selCount.textContent=document.querySelectorAll('#checkForm input:checked').length;
-});
-form.addEventListener('submit',function(e){
+document.getElementById('checkForm').addEventListener('submit',function(e){
   e.preventDefault();
   var boxes=document.querySelectorAll('#checkForm input:checked');
   var box=document.getElementById('result');
-  if(boxes.length===0){box.style.display='block';box.innerHTML='<h3>チェックがありません</h3><p>引っかかりを感じる場面から1つ選んでみてください。</p>';return;}
-  var html='<h3>あなたの傾向メモ（'+boxes.length+'件）</h3><ul>';
+  if(boxes.length===0){box.style.display='block';box.innerHTML='<strong>チェックがありません。</strong> 引っかかりを感じる場面から1つ選んでみてください。';return;}
+  var html='<strong>あなたの傾向メモ（'+boxes.length+'件）</strong><ul>';
   boxes.forEach(function(b){html+='<li>'+READINGS[parseInt(b.value,10)]+'</li>';});
-  html+='</ul><p>これは判定ではなく、読み物を選ぶための目安です。次の一歩は <a href="https://note.com/projectbase" target="_blank" rel="noopener">note の無料記事</a> から。</p>';
+  html+='</ul><p>これは判定ではなく、自分の構造を眺めるための目安です。</p>';
   box.style.display='block';box.innerHTML=html;
 });
 </script>
