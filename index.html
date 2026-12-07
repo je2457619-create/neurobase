@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEUROBASE｜発達特性と脳の構造を読み解く — Developmental Traits & Research</title>
+<meta name="description" content="NEUROBASE（発達障害プロジェクトベース）は、発達特性と脳の情報処理の「構造」を読み解く教育コンテンツの案内ハブです。診断・治療・医療助言は行いません。">
+<style>
+  :root{--ink:#1c2430;--mut:#5a6572;--line:#dfe5ec;--bg:#f7f9fb;--card:#fff;--acc:#2563eb;--acc2:#0ea5a4}
+  *{box-sizing:border-box} body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8}
+  header{background:linear-gradient(135deg,#0f2a52,#155e63);color:#fff;padding:56px 20px 44px;text-align:center}
+  header .brand{letter-spacing:.35em;font-size:12px;opacity:.85}
+  header h1{margin:10px 0 6px;font-size:34px;letter-spacing:.12em}
+  header p{margin:0 auto;max-width:640px;font-size:15px;opacity:.92}
+  main{max-width:880px;margin:0 auto;padding:28px 18px 64px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin:0 0 22px}
+  h2{font-size:20px;margin:0 0 12px;border-left:4px solid var(--acc2);padding-left:10px}
+  h3{font-size:16px;margin:18px 0 6px}
+  p,li{font-size:15px} .mut{color:var(--mut);font-size:13px}
+  .disc{background:#fff8e6;border:1px solid #f0dfa8;border-radius:10px;padding:14px 16px;font-size:13.5px}
+  .btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:11px 22px;border-radius:999px;font-size:15px;margin:6px 8px 0 0}
+  .btn.sub{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:16px}
+  .card .price{color:var(--acc);font-weight:700}
+  label.q{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px;font-size:14.5px;cursor:pointer}
+  label.q input{margin-right:8px}
+  #result{display:none;background:#eef7f7;border:1px solid #bfe3e2;border-radius:10px;padding:16px;margin-top:14px}
+  footer{text-align:center;color:var(--mut);font-size:12.5px;padding:26px 16px 40px}
+  a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">NEUROBASE — DEVELOPMENTAL TRAITS &amp; RESEARCH</div>
+  <h1>発達障害プロジェクトベース</h1>
+  <p>「なぜ普通のやり方が効かないのか」を、脳の情報処理と社会の仕組みの<strong>構造</strong>から読み解く教育コンテンツの案内ハブです。</p>
+</header>
+<main>
+
+<section>
+  <h2>はじめに — このサイトの立場</h2>
+  <p>NEUROBASEは、発達特性を持つ方と、その周囲の方が「自分の情報処理の偏り」と「社会の側の仕組み」を構造として理解するための学習場所です。ラベルを貼る場所でも、判定をする場所でもありません。</p>
+  <div class="disc">
+    <strong>免責:</strong> 本サイトおよび関連コンテンツは、発達特性と脳の情報処理に関する教育・情報提供を目的としたものです。医学的な診断・治療・助言ではありません。特定の医薬品や治療法の選択・変更を勧めるものでもありません。体調や服薬に関する判断は、必ず主治医等の専門家にご相談ください。特性の現れ方には大きな個人差があり、本サイトの構造モデルがすべての人に当てはまるものではありません。
+  </div>
+</section>
+
+<section>
+  <h2>無料｜7つの視点チェック</h2>
+  <p>診断ではありません。日常で「引っかかり」が出やすい場面を7つの視点で眺め、自分の傾向を言葉にするための教育ツールです。当てはまるものにチェックしてください。</p>
+  <form id="checkForm">
+    <label class="q"><input type="checkbox" value="0">集中できる時間帯と、急に電池が切れる時間帯の落差が大きい</label>
+    <label class="q"><input type="checkbox" value="1">音・光・人の多さなど、感覚の入力が多い場面で消耗しやすい</label>
+    <label class="q"><input type="checkbox" value="2">頭の中では分かっているのに、言葉や行動として「出てこない」ことがある</label>
+    <label class="q"><input type="checkbox" value="3">手順が決まっている作業より、全体像が見える作業のほうが力を出せる</label>
+    <label class="q"><input type="checkbox" value="4">会話の「空気を読む」要求が高い場面で、後から疲れがどっと来る</label>
+    <label class="q"><input type="checkbox" value="5">興味のあることには長時間没頭できるが、切り替えが苦しい</label>
+    <label class="q"><input type="checkbox" value="6">「普通はこうする」という前提が共有されない場面で、すれ違いが起きやすい</label>
+    <button type="submit" class="btn">傾向を眺める</button>
+  </form>
+  <div id="result"></div>
+  <p class="mut">※ 結果は医学的な判定ではなく、関連する読み物を選ぶための目安です。入力内容はこのブラウザの中だけで処理され、送信されません。</p>
+</section>
+
+<section>
+  <h2>学びの進み方</h2>
+  <div class="grid">
+    <div class="card"><h3>1. 無料で読む</h3><p>note の無料記事「はじめまして」と構造の入門記事から。</p><a class="btn sub" href="https://note.com/projectbase/n/n174348e42f26" target="_blank" rel="noopener">無料記事を読む</a></div>
+    <div class="card"><h3>2. 7日実践ガイド</h3><p>自分の集中曲線と疲労の出方を7日間記録し、配分を設計し直す実践ガイド（note 記事として提供予定）。</p></div>
+    <div class="card"><h3>3. 深掘り記事</h3><p>テーマ別の有料記事で構造を深く読み解く。購入は note 側で行います（本サイトでは決済しません）。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>深掘り記事（note）</h2>
+  <div class="grid" id="articles">
+    <div class="card"><h3>脳・社会・疲労から読み解く認知特性の構造</h3><p>なぜ人は社会で疲れるのかを、脳と社会の両側から読む。</p><p class="price">¥9,500</p><a href="https://note.com/projectbase/n/n872c26a53b85" target="_blank" rel="noopener">note で見る</a></div>
+    <div class="card"><h3>DMNとTPNの断絶構造</h3><p>「考えているのに出てこない」が起きる仕組み。</p><p class="price">¥9,500</p><a href="https://note.com/projectbase/n/ne6c61c2ca6cd" target="_blank" rel="noopener">note で見る</a></div>
+    <div class="card"><h3>MBTI N型・発達N型向け S型職場サバイバル言語集</h3><p>評価を落とさないひと言テンプレと回避設計。</p><p class="price">¥10,000</p><a href="https://note.com/projectbase/n/n3b3ed17c240f" target="_blank" rel="noopener">note で見る</a></div>
+    <div class="card"><h3>脳の処理順序から見る N型・S型・発達タイプ</h3><p>違いを「情報処理の順番」という構造で捉える入門。</p><p class="price">¥2,000</p><a href="https://note.com/projectbase/n/n96b37712d1ae" target="_blank" rel="noopener">note で見る</a></div>
+  </div>
+  <p class="mut">全15本の一覧と購入は <a href="https://note.com/projectbase" target="_blank" rel="noopener">note.com/projectbase</a> でご確認ください。価格は note 側の表示が正です。</p>
+</section>
+
+<section>
+  <h2>つながる</h2>
+  <p>更新情報は X と LINE でお知らせします（X は手動運用です）。</p>
+  <a class="btn sub" href="https://x.com/h3fzfc" target="_blank" rel="noopener">X: @h3fzfc</a>
+  <a class="btn sub" href="https://lin.ee/XTt5vTX" target="_blank" rel="noopener">LINE</a>
+</section>
+
+</main>
+<footer>
+  NEUROBASE — Developmental Traits &amp; Research（発達障害プロジェクトベース）<br>
+  本サイトの内容は教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。
+</footer>
+<script>
+var READINGS=[
+ "集中のピークと谷:「夕方に電池が切れる」のは配分の構造として読めます。深掘り記事『脳・社会・疲労から読み解く認知特性の構造』が入口です。",
+ "感覚の入力と消耗: 入力を減らす環境設計は、特性理解の基本テーマです。note の構造系記事からどうぞ。",
+ "出力の詰まり:「考えているのに出てこない」は DMN/TPN の断絶構造として読み解く記事があります。",
+ "全体像から入る処理: 手順先行の場面で噛み合わない理由を、処理順序の構造で説明する入門記事があります。",
+ "会話と空気読みのコスト: 見えない処理コストが疲労になる構造は、本サイトの中心テーマの一つです。",
+ "没頭と切り替え: 過集中は弱点であると同時に、配分次第で強みになる特性です。",
+ "前提のすれ違い:「普通」の前提が共有されない構造は、無料の入門記事から読めます。"
+];
+document.getElementById('checkForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var boxes=document.querySelectorAll('#checkForm input:checked');
+  var box=document.getElementById('result');
+  if(boxes.length===0){box.style.display='block';box.innerHTML='<strong>チェックがありません。</strong> 引っかかりを感じる場面から1つ選んでみてください。';return;}
+  var html='<strong>あなたの傾向メモ（'+boxes.length+'件）</strong><ul>';
+  boxes.forEach(function(b){html+='<li>'+READINGS[parseInt(b.value,10)]+'</li>';});
+  html+='</ul><p>これは判定ではなく、読み物を選ぶための目安です。次の一歩は <a href="https://note.com/projectbase" target="_blank" rel="noopener">note の無料記事</a> から。</p>';
+  box.style.display='block';box.innerHTML=html;
+});
+</script>
+</body>
+</html>
