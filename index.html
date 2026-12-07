@@ -13,7 +13,9 @@
 <meta property="og:url" content="https://je2457619-create.github.io/neurobase/">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/motion.css">
 <script src="assets/i18n.js"></script>
+<script src="assets/motion.js" defer></script>
 </head>
 <body>
 <header class="site">
@@ -30,51 +32,26 @@
   <div class="hero">
     <div>
       <h1 data-ja="脳の核心から、<br>自分を理解する" data-en="Understand yourself<br>from the core of the brain">脳の核心から、<br>自分を理解する</h1>
-      <p data-ja="表面の「できない」を追いかけても、核心には届きません。脳が情報をどう処理し、どこで詰まり、なぜ疲れるのか — その仕組みを構造から読み解く場所です。" data-en="Chasing surface-level 'can't' never reaches the core. This is a place to read, structurally, how the brain processes information, where it gets stuck, and why it tires.">表面の「できない」を追いかけても、核心には届きません。脳が情報をどう処理し、どこで詰まり、なぜ疲れるのか — その仕組みを構造から読み解く場所です。</p>
+      <p data-ja="表面の「できない」を追いかけても、核心には届きません。脳が情報をどう処理し、どこで詰まり、なぜ疲れるのか — その仕組みを構造から読み解く場所です。" data-en="Chasing surface-level 'can't' never reaches the core. This is a place to read, structurally, how the brain processes information, where it gets stuck, and why it tires.">表面の「できない」を追いかけても、核心には届きません。脳が情報をどう処理し、どこで詰まり、なぜ疲れるのか — その仕組みを構造から読み解く場所です。</p><div class="specbar" aria-hidden="true"></div>
     </div>
-    <svg class="kv" viewBox="0 0 420 340" role="img" aria-label="脳のネットワークとスペクトラムのキービジュアル">
-      <defs>
-        <linearGradient id="spec" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#38bdf8"/><stop offset=".35" stop-color="#34d399"/>
-          <stop offset=".65" stop-color="#fbbf24"/><stop offset="1" stop-color="#f472b6"/>
-        </linearGradient>
-        <radialGradient id="glow" cx=".5" cy=".45" r=".65">
-          <stop offset="0" stop-color="#7dd3fc" stop-opacity=".35"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <circle cx="210" cy="160" r="150" fill="url(#glow)"/>
-      <path d="M210 38c18-14 44-16 63-4 22-8 48 2 58 22 20 4 34 22 33 42 14 14 16 36 6 53 8 20-1 42-20 52 2 22-12 42-32 48-8 19-30 30-50 26-16 12-38 12-54 1-20 5-42-5-50-23-21-3-36-21-35-41-15-13-18-35-8-52-9-20 0-43 19-53-1-22 13-41 33-46 9-17 22-24 37-25z" fill="#12325e" stroke="#7ea4e0" stroke-width="1.6"/>
-      <g stroke="#9cc3ff" stroke-width="1.1" opacity=".75">
-        <line x1="150" y1="105" x2="215" y2="80"/><line x1="215" y1="80" x2="285" y2="110"/>
-        <line x1="150" y1="105" x2="180" y2="170"/><line x1="285" y1="110" x2="255" y2="175"/>
-        <line x1="180" y1="170" x2="255" y2="175"/><line x1="215" y1="80" x2="218" y2="140"/>
-        <line x1="218" y1="140" x2="180" y2="170"/><line x1="218" y1="140" x2="255" y2="175"/>
-        <line x1="180" y1="170" x2="205" y2="235"/><line x1="255" y1="175" x2="232" y2="238"/>
-        <line x1="205" y1="235" x2="232" y2="238"/><line x1="150" y1="105" x2="120" y2="180"/>
-        <line x1="285" y1="110" x2="310" y2="185"/><line x1="120" y1="180" x2="205" y2="235"/>
-        <line x1="310" y1="185" x2="232" y2="238"/>
-      </g>
-      <g fill="#eaf3ff">
-        <circle cx="150" cy="105" r="6"/><circle cx="215" cy="80" r="7"/><circle cx="285" cy="110" r="6"/>
-        <circle cx="218" cy="140" r="8" fill="#fbbf24"/><circle cx="180" cy="170" r="6"/>
-        <circle cx="255" cy="175" r="6"/><circle cx="205" cy="235" r="6"/><circle cx="232" cy="238" r="6"/>
-        <circle cx="120" cy="180" r="5"/><circle cx="310" cy="185" r="5"/>
-      </g>
-      <rect x="70" y="302" width="280" height="10" rx="5" fill="url(#spec)"/>
-      <text x="210" y="330" text-anchor="middle" fill="#dbe7ff" font-size="11" letter-spacing="3">ONE SPECTRUM — MANY STRUCTURES</text>
-    </svg>
+    <canvas id="netCanvas" role="img" aria-label="アニメーションする脳ネットワーク"></canvas>
   </div>
 </header>
 <main>
-  <section class="card">
+  <section class="card reveal">
     <h2 data-ja="このサイトの立場" data-en="Our stance">このサイトの立場</h2>
     <p data-ja="NEUROBASE（発達障害プロジェクトベース）は、発達特性と脳の情報処理の<strong>本質</strong>を探る学習の場所です。誰かを判定したり、ラベルを貼ったりする場所ではありません。「なぜそうなるのか」の核心が見えると、自分への向き合い方が変わります。" data-en="NEUROBASE is a place to explore the essence of developmental traits and how the brain processes information. It does not judge or label anyone. Seeing the core of 'why' changes how you face yourself.">NEUROBASE（発達障害プロジェクトベース）は、発達特性と脳の情報処理の<strong>本質</strong>を探る学習の場所です。誰かを判定したり、ラベルを貼ったりする場所ではありません。「なぜそうなるのか」の核心が見えると、自分への向き合い方が変わります。</p>
+    <div class="bigstat">
+      <div><div class="n">約87.2万人</div><div class="l">医師から発達障害の診断を受けた人の推計（厚労省調査）</div></div>
+      <div><div class="n">8.8%</div><div class="l">通常学級で著しい困難を示す小中学生の推計（文科省2022）</div></div>
+      <div><div class="n">6つの核心</div><div class="l">疲労・出力・感覚・集中・段取り・切り替え</div></div>
+    </div>
     <div class="disc" data-ja="<strong>免責:</strong> 本サイトは教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。特定の医薬品や治療法の選択・変更を勧めるものでもありません。体調や服薬に関する判断は、必ず主治医等の専門家にご相談ください。特性の現れ方には大きな個人差があります。" data-en="<strong>Disclaimer:</strong> This site is for education and information only. It is not medical diagnosis, treatment, or advice, and it does not recommend choosing or changing any medication or therapy. For decisions about your health or medication, always consult your doctor or another qualified professional. Traits vary greatly between individuals."><strong>免責:</strong> 本サイトは教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。特定の医薬品や治療法の選択・変更を勧めるものでもありません。体調や服薬に関する判断は、必ず主治医等の専門家にご相談ください。特性の現れ方には大きな個人差があります。      <a class="tile" href="core/steps.html"><div class="t" data-ja="核心5｜段取りと記憶の棚" data-en="Core 5 — Steps and the shelf of memory">核心5｜段取りと記憶の棚</div><p data-ja="順番で崩れるのは、保持の構造の問題。" data-en="Collapsing at sequencing is a matter of holding capacity.">順番で崩れるのは、保持の構造の問題。</p></a>
       <a class="tile" href="core/switch.html"><div class="t" data-ja="核心6｜切り替えの重さ" data-en="Core 6 — The weight of switching">核心6｜切り替えの重さ</div><p data-ja="没頭の深さと、切り替えの重さは対になっている。" data-en="Depth of immersion and the weight of switching come as a pair.">没頭の深さと、切り替えの重さは対になっている。</p></a>
     </div>
   </section>
 
-  <section class="card">
+  <section class="card reveal">
     <h2 data-ja="脳の核心を読む" data-en="Read the core">脳の核心を読む</h2>
     <div class="grid">
       <a class="tile" href="core/fatigue.html"><div class="t" data-ja="核心1｜疲労の正体" data-en="Core 1 — The nature of fatigue">核心1｜疲労の正体</div><p data-ja="「頑張り」が足りないのではない。制御コストという構造で疲労を読む。" data-en="Not a lack of effort. Reading fatigue as a structure of control costs.">「頑張り」が足りないのではない。制御コストという構造で疲労を読む。</p></a>
@@ -84,13 +61,13 @@
     </div>
   </section>
 
-  <section class="card">
+  <section class="card reveal">
     <h2 data-ja="制度と調査の動き（最新）" data-en="Policy &amp; research — latest">制度と調査の動き（最新）</h2>
     <div id="newsLatest"></div>
     <p><a href="news.html" data-ja="すべての動きを見る →" data-en="See all updates →">すべての動きを見る →</a></p>
   </section>
 
-  <section class="card">
+  <section class="card reveal">
     <h2 data-ja="自分の傾向を眺める" data-en="Look at your own tendencies">自分の傾向を眺める</h2>
     <p data-ja="7つの視点チェックは、診断ではなく、日常の引っかかりを言葉にするための教育ツールです。" data-en="The 7-point check is not a diagnosis. It is an educational tool for putting everyday friction into words.">7つの視点チェックは、診断ではなく、日常の引っかかりを言葉にするための教育ツールです。</p>
     <a class="btn" href="check.html" data-ja="チェックを始める" data-en="Start the check">チェックを始める</a>
