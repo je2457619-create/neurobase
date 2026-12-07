@@ -1,0 +1,22 @@
+/* NEUROBASE motion styles — visual-first layer for v4 */
+#netCanvas{width:100%;height:340px;display:block}
+.specbar{height:10px;border-radius:5px;margin-top:14px;background:linear-gradient(90deg,#38bdf8,#34d399,#fbbf24,#f472b6,#38bdf8);background-size:200% 100%;animation:specslide 9s linear infinite}
+@keyframes specslide{from{background-position:0 0}to{background-position:200% 0}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.sim{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fbfdff}
+.sim label{display:block;font-size:14px;margin:10px 0 2px}
+.sim input[type=range]{width:100%}
+.meter{height:18px;border-radius:9px;background:#e8eef4;overflow:hidden;margin:14px 0 8px}
+.meter>div{height:100%;width:0;transition:width .35s ease,background .35s ease;border-radius:9px}
+.sim .msg{font-size:14px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:13.5px}
+.bigstat{display:flex;gap:22px;flex-wrap:wrap;margin:8px 0}
+.bigstat .n{font-size:30px;font-weight:800;color:var(--teal);line-height:1.2}
+.bigstat .l{font-size:12.5px;color:var(--mut)}
+@media (prefers-reduced-motion: reduce){
+  .specbar{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .meter>div{transition:none}
+}
