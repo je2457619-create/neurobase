@@ -13,7 +13,9 @@
 <meta property="og:url" content="https://je2457619-create.github.io/neurobase/core/output.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/motion.css">
 <script src="../assets/i18n.js"></script>
+<script src="../assets/motion.js" defer></script>
 </head>
 <body>
 <header class="site">
@@ -29,7 +31,7 @@
   </div>
 </header>
 <main>
-<article class="card">
+<article class="card reveal">
 <h1 data-ja="核心2｜出力の詰まり" data-en="Core 2 — The output bottleneck">核心2｜出力の詰まり</h2>
 <p data-ja="考えているのに、出てこない。内省と出力のあいだにある「細い橋」の構造を読みます。" data-en="Thinking, yet nothing comes out. This page reads the narrow bridge between reflection and output.">考えているのに、出てこない。内省と出力のあいだにある「細い橋」の構造を読みます。</p>
 <svg class="diagram" viewBox="0 0 640 190">
@@ -42,7 +44,8 @@
      <path d="M208 95 L 432 95" stroke="#f59e0b" stroke-width="3"/>
      <path d="M208 84 L 432 84 M208 106 L 432 106" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="4 4"/>
      <text x="320" y="66" text-anchor="middle" font-size="12" fill="#b45309">橋渡しのコストが高い = 詰まり</text>
-   </svg>
+   <circle id="bridgePulse" cx="208" cy="95" r="7" fill="#dc2626" opacity="0"/></svg>
+<p><button class="btn" id="bridgeBtn" type="button">橋を渡してみる</button> <span id="bridgeNote" class="mut"></span></p>
 <h3>考える回路と、出てくる回路は別</h3>
 <p>内側で考えるネットワークと、言葉や行動として外へ出すネットワークは、別々に働きます。頭の中では完成しているのに出てこないのは、能力の欠如ではなく、この橋渡しにコストがかかる構造として説明できます。</p>
 <h3>「分かっているのにできない」の正体</h3>

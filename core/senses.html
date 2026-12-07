@@ -13,7 +13,9 @@
 <meta property="og:url" content="https://je2457619-create.github.io/neurobase/core/senses.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/motion.css">
 <script src="../assets/i18n.js"></script>
+<script src="../assets/motion.js" defer></script>
 </head>
 <body>
 <header class="site">
@@ -29,7 +31,7 @@
   </div>
 </header>
 <main>
-<article class="card">
+<article class="card reveal">
 <h1 data-ja="核心3｜感覚と消耗" data-en="Core 3 — Senses and overload">核心3｜感覚と消耗</h2>
 <p data-ja="音、光、人の多さ。入力の量そのものが負荷になる、感覚過負荷の構造を読みます。" data-en="Sound, light, crowds. This page reads sensory overload — where the amount of input itself becomes the load.">音、光、人の多さ。入力の量そのものが負荷になる、感覚過負荷の構造を読みます。</p>
 <svg class="diagram" viewBox="0 0 640 200">
@@ -43,6 +45,12 @@
      <text x="510" y="108" text-anchor="middle" font-size="11" fill="#92400e">処理系全体が圧迫される</text>
      <text x="510" y="128" text-anchor="middle" font-size="11" fill="#92400e">= 消耗・シャットダウン</text>
    </svg>
+<div class="sim">
+  <strong>触ってみる: 入力の量と負荷</strong>
+  <label>その場の入力の量（音・光・人の多さ） <input type="range" id="senseRange" min="0" max="100" value="30"></label>
+  <div class="meter"><div id="senseFill"></div></div>
+  <div class="msg" id="senseMsg"></div>
+</div>
 <h3>入力には、人ごとの上限がある</h3>
 <p>脳に入ってくる情報の量は、人によって捌ける上限が違います。上限を超えた入力は、集中以前の問題として処理系全体を圧迫します。</p>
 <h3>「帰ると何もできない」の構造</h3>

@@ -13,7 +13,9 @@
 <meta property="og:url" content="https://je2457619-create.github.io/neurobase/core/fatigue.html">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/motion.css">
 <script src="../assets/i18n.js"></script>
+<script src="../assets/motion.js" defer></script>
 </head>
 <body>
 <header class="site">
@@ -29,7 +31,7 @@
   </div>
 </header>
 <main>
-<article class="card">
+<article class="card reveal">
 <h1 data-ja="核心1｜疲労の正体" data-en="Core 1 — The nature of fatigue">核心1｜疲労の正体</h1>
 <p data-ja="「頑張り」が足りないのではない。疲労を、脳が払い続ける「制御コスト」の構造として読みます。" data-en="Fatigue is not a lack of effort. This page reads it as a structure of control costs the brain keeps paying.">「頑張り」が足りないのではない。疲労を、脳が払い続ける「制御コスト」の構造として読みます。</p>
 <svg class="diagram" viewBox="0 0 640 190">
@@ -42,6 +44,14 @@
      <text x="430" y="90" font-size="12" fill="#dc2626">上限到達 → 処理を落として守る</text>
      <text x="60" y="172" font-size="12" fill="#5a6572">朝</text><text x="310" y="172" font-size="12" fill="#5a6572">昼</text><text x="570" y="172" font-size="12" fill="#5a6572">夕方</text>
    </svg>
+<div class="sim" id="costSim">
+  <strong>触ってみる: 一日の制御コスト</strong>
+  <label>会話・空気読みの量 <input type="range" min="0" max="40" value="15"></label>
+  <label>判断・段取りの連続 <input type="range" min="0" max="40" value="15"></label>
+  <label>感覚の入力（音・光・人） <input type="range" min="0" max="40" value="10"></label>
+  <div class="meter"><div id="costBar"></div></div>
+  <div class="msg" id="costMsg"></div>
+</div>
 <h3>見えない処理が、コストを食う</h3>
 <p>脳は、処理のたびに「制御コスト」を払っています。周囲に合わせる、空気を読む、順序を組み立てる、感覚の入力を捌く、衝動を抑える — 一つひとつは小さく見えても、積み重なれば体力とは別の「処理の疲労」が溜まります。</p>
 <h3>上限に達したとき、何が起きるか</h3>
