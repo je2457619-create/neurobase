@@ -3,111 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEUROBASE｜脳の核心から、自分を理解する — Developmental Traits & Research</title>
+<title>NEUROBASE｜脳の核心から、自分を理解する</title>
 <meta name="description" content="NEUROBASE（発達障害プロジェクトベース）は、脳の仕組みと処理の核心を構造から理解するための読み物とチェックの場所です。診断・治療・医療助言は行いません。">
-<style>
-  :root{--ink:#1c2430;--mut:#5a6572;--line:#dfe5ec;--bg:#f7f9fb;--card:#fff;--acc:#2563eb;--acc2:#0ea5a4}
-  *{box-sizing:border-box} body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.9}
-  header{background:linear-gradient(135deg,#0f2a52,#155e63);color:#fff;padding:60px 20px 48px;text-align:center}
-  header .brand{letter-spacing:.35em;font-size:12px;opacity:.85}
-  header h1{margin:12px 0 8px;font-size:32px;letter-spacing:.08em}
-  header p{margin:0 auto;max-width:620px;font-size:15px;opacity:.92}
-  main{max-width:840px;margin:0 auto;padding:28px 18px 64px}
-  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px;margin:0 0 22px}
-  h2{font-size:20px;margin:0 0 12px;border-left:4px solid var(--acc2);padding-left:10px}
-  h3{font-size:16.5px;margin:20px 0 6px}
-  h3:first-of-type{margin-top:6px}
-  p,li{font-size:15px} .mut{color:var(--mut);font-size:13px}
-  .disc{background:#fff8e6;border:1px solid #f0dfa8;border-radius:10px;padding:14px 16px;font-size:13.5px}
-  .btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:11px 22px;border-radius:999px;font-size:15px;margin:6px 8px 0 0;border:none;cursor:pointer}
-  label.q{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px;font-size:14.5px;cursor:pointer}
-  label.q input{margin-right:8px}
-  #result{display:none;background:#eef7f7;border:1px solid #bfe3e2;border-radius:10px;padding:16px;margin-top:14px}
-  .quiet{font-size:13.5px;color:var(--mut);text-align:center}
-  footer{text-align:center;color:var(--mut);font-size:12.5px;padding:26px 16px 40px}
-  a{color:var(--acc)}
-</style>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/i18n.js"></script>
 </head>
 <body>
-<header>
-  <div class="brand">NEUROBASE — DEVELOPMENTAL TRAITS &amp; RESEARCH</div>
-  <h1>脳の核心から、自分を理解する</h1>
-  <p>表面の「できない」を追いかけても、核心には届きません。脳が情報をどう処理し、どこで詰まり、なぜ疲れるのか — その仕組みを構造から読み解く場所です。</p>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">NEUROBASE</a>
+    <nav>
+      <a href="core.html" data-ja="脳の核心" data-en="The Core">脳の核心</a>
+      <a href="check.html" data-ja="7つの視点チェック" data-en="7-Point Check">7つの視点チェック</a>
+      <a href="news.html" data-ja="制度と調査の動き" data-en="Policy &amp; Research">制度と調査の動き</a>
+      <a href="about.html" data-ja="このサイトについて" data-en="About">このサイトについて</a>
+    </nav>
+    <button class="langbtn" id="langToggle">EN</button>
+  </div>
+  <div class="hero">
+    <div>
+      <h1 data-ja="脳の核心から、<br>自分を理解する" data-en="Understand yourself<br>from the core of the brain">脳の核心から、<br>自分を理解する</h1>
+      <p data-ja="表面の「できない」を追いかけても、核心には届きません。脳が情報をどう処理し、どこで詰まり、なぜ疲れるのか — その仕組みを構造から読み解く場所です。" data-en="Chasing surface-level 'can't' never reaches the core. This is a place to read, structurally, how the brain processes information, where it gets stuck, and why it tires.">表面の「できない」を追いかけても、核心には届きません。脳が情報をどう処理し、どこで詰まり、なぜ疲れるのか — その仕組みを構造から読み解く場所です。</p>
+    </div>
+    <svg class="kv" viewBox="0 0 420 340" role="img" aria-label="脳のネットワークとスペクトラムのキービジュアル">
+      <defs>
+        <linearGradient id="spec" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#38bdf8"/><stop offset=".35" stop-color="#34d399"/>
+          <stop offset=".65" stop-color="#fbbf24"/><stop offset="1" stop-color="#f472b6"/>
+        </linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".45" r=".65">
+          <stop offset="0" stop-color="#7dd3fc" stop-opacity=".35"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="210" cy="160" r="150" fill="url(#glow)"/>
+      <path d="M210 38c18-14 44-16 63-4 22-8 48 2 58 22 20 4 34 22 33 42 14 14 16 36 6 53 8 20-1 42-20 52 2 22-12 42-32 48-8 19-30 30-50 26-16 12-38 12-54 1-20 5-42-5-50-23-21-3-36-21-35-41-15-13-18-35-8-52-9-20 0-43 19-53-1-22 13-41 33-46 9-17 22-24 37-25z" fill="#12325e" stroke="#7ea4e0" stroke-width="1.6"/>
+      <g stroke="#9cc3ff" stroke-width="1.1" opacity=".75">
+        <line x1="150" y1="105" x2="215" y2="80"/><line x1="215" y1="80" x2="285" y2="110"/>
+        <line x1="150" y1="105" x2="180" y2="170"/><line x1="285" y1="110" x2="255" y2="175"/>
+        <line x1="180" y1="170" x2="255" y2="175"/><line x1="215" y1="80" x2="218" y2="140"/>
+        <line x1="218" y1="140" x2="180" y2="170"/><line x1="218" y1="140" x2="255" y2="175"/>
+        <line x1="180" y1="170" x2="205" y2="235"/><line x1="255" y1="175" x2="232" y2="238"/>
+        <line x1="205" y1="235" x2="232" y2="238"/><line x1="150" y1="105" x2="120" y2="180"/>
+        <line x1="285" y1="110" x2="310" y2="185"/><line x1="120" y1="180" x2="205" y2="235"/>
+        <line x1="310" y1="185" x2="232" y2="238"/>
+      </g>
+      <g fill="#eaf3ff">
+        <circle cx="150" cy="105" r="6"/><circle cx="215" cy="80" r="7"/><circle cx="285" cy="110" r="6"/>
+        <circle cx="218" cy="140" r="8" fill="#fbbf24"/><circle cx="180" cy="170" r="6"/>
+        <circle cx="255" cy="175" r="6"/><circle cx="205" cy="235" r="6"/><circle cx="232" cy="238" r="6"/>
+        <circle cx="120" cy="180" r="5"/><circle cx="310" cy="185" r="5"/>
+      </g>
+      <rect x="70" y="302" width="280" height="10" rx="5" fill="url(#spec)"/>
+      <text x="210" y="330" text-anchor="middle" fill="#dbe7ff" font-size="11" letter-spacing="3">ONE SPECTRUM — MANY STRUCTURES</text>
+    </svg>
+  </div>
 </header>
 <main>
+  <section class="card">
+    <h2 data-ja="このサイトの立場" data-en="Our stance">このサイトの立場</h2>
+    <p data-ja="NEUROBASE（発達障害プロジェクトベース）は、発達特性と脳の情報処理の<strong>本質</strong>を探る学習の場所です。誰かを判定したり、ラベルを貼ったりする場所ではありません。「なぜそうなるのか」の核心が見えると、自分への向き合い方が変わります。" data-en="NEUROBASE is a place to explore the essence of developmental traits and how the brain processes information. It does not judge or label anyone. Seeing the core of 'why' changes how you face yourself.">NEUROBASE（発達障害プロジェクトベース）は、発達特性と脳の情報処理の<strong>本質</strong>を探る学習の場所です。誰かを判定したり、ラベルを貼ったりする場所ではありません。「なぜそうなるのか」の核心が見えると、自分への向き合い方が変わります。</p>
+    <div class="disc" data-ja="<strong>免責:</strong> 本サイトは教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。特定の医薬品や治療法の選択・変更を勧めるものでもありません。体調や服薬に関する判断は、必ず主治医等の専門家にご相談ください。特性の現れ方には大きな個人差があります。" data-en="<strong>Disclaimer:</strong> This site is for education and information only. It is not medical diagnosis, treatment, or advice, and it does not recommend choosing or changing any medication or therapy. For decisions about your health or medication, always consult your doctor or another qualified professional. Traits vary greatly between individuals."><strong>免責:</strong> 本サイトは教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。特定の医薬品や治療法の選択・変更を勧めるものでもありません。体調や服薬に関する判断は、必ず主治医等の専門家にご相談ください。特性の現れ方には大きな個人差があります。</div>
+  </section>
 
-<section>
-  <h2>このサイトの立場</h2>
-  <p>NEUROBASE（発達障害プロジェクトベース）は、発達特性と脳の情報処理の<strong>本質</strong>を探る学習の場所です。誰かを判定したり、ラベルを貼ったりする場所ではありません。「なぜそうなるのか」の核心が見えると、自分への向き合い方が変わります。</p>
-  <div class="disc">
-    <strong>免責:</strong> 本サイトおよび関連コンテンツは、発達特性と脳の情報処理に関する教育・情報提供を目的としたものです。医学的な診断・治療・助言ではありません。特定の医薬品や治療法の選択・変更を勧めるものでもありません。体調や服薬に関する判断は、必ず主治医等の専門家にご相談ください。特性の現れ方には大きな個人差があり、本サイトの構造モデルがすべての人に当てはまるものではありません。
-  </div>
-</section>
+  <section class="card">
+    <h2 data-ja="脳の核心を読む" data-en="Read the core">脳の核心を読む</h2>
+    <div class="grid">
+      <a class="tile" href="core/fatigue.html"><div class="t" data-ja="核心1｜疲労の正体" data-en="Core 1 — The nature of fatigue">核心1｜疲労の正体</div><p data-ja="「頑張り」が足りないのではない。制御コストという構造で疲労を読む。" data-en="Not a lack of effort. Reading fatigue as a structure of control costs.">「頑張り」が足りないのではない。制御コストという構造で疲労を読む。</p></a>
+      <a class="tile" href="core/output.html"><div class="t" data-ja="核心2｜出力の詰まり" data-en="Core 2 — The output bottleneck">核心2｜出力の詰まり</div><p data-ja="考えているのに、出てこない。内省と出力の橋渡しの構造。" data-en="Thinking, yet nothing comes out. The bridge between reflection and output.">考えているのに、出てこない。内省と出力の橋渡しの構造。</p></a>
+      <a class="tile" href="core/senses.html"><div class="t" data-ja="核心3｜感覚と消耗" data-en="Core 3 — Senses and overload">核心3｜感覚と消耗</div><p data-ja="入力の量が、そのまま負荷になる。感覚過負荷の構造。" data-en="The amount of input itself becomes the load. The structure of sensory overload.">入力の量が、そのまま負荷になる。感覚過負荷の構造。</p></a>
+      <a class="tile" href="core/curve.html"><div class="t" data-ja="核心4｜集中の曲線" data-en="Core 4 — The curve of focus">核心4｜集中の曲線</div><p data-ja="ピークと谷は誰にでもある。配分の設計という視点。" data-en="Everyone has peaks and valleys. Focus as a question of allocation design.">ピークと谷は誰にでもある。配分の設計という視点。</p></a>
+    </div>
+  </section>
 
-<section>
-  <h2>脳の核心を読む</h2>
+  <section class="card">
+    <h2 data-ja="制度と調査の動き（最新）" data-en="Policy &amp; research — latest">制度と調査の動き（最新）</h2>
+    <div id="newsLatest"></div>
+    <p><a href="news.html" data-ja="すべての動きを見る →" data-en="See all updates →">すべての動きを見る →</a></p>
+  </section>
 
-  <h3>核心1｜疲労の正体 — 「頑張り」が足りないのではない</h3>
-  <p>脳は、処理のたびに「制御コスト」を払っています。周囲に合わせる、空気を読む、順序を組み立てる、感覚の入力を捌く — こうした見えない処理が積み重なると、体力とは別の「処理の疲労」が溜まります。夕方に何もできなくなるのは、意志の問題ではなく、一日の制御コストが上限に達した結果として読むことができます。疲労を根性で説明するのをやめ、コストの配分として見ることが、核心への第一歩です。</p>
-
-  <h3>核心2｜出力の詰まり — 考えているのに、出てこない</h3>
-  <p>内側で考えるネットワークと、外へ出すネットワークは別々に働きます。頭の中では完成しているのに、言葉や行動として出てこない — この断絶は「能力がない」のではなく、内省と出力の橋渡しにコストがかかる構造として説明できます。橋が細い人ほど、「分かっているのにできない」という理不尽な評価を受けやすくなります。詰まりの場所を特定できれば、責める対象は自分ではなく構造になります。</p>
-
-  <h3>核心3｜感覚と消耗 — 入力の量が、そのまま負荷になる</h3>
-  <p>音、光、人の多さ、匂い。脳に入ってくる情報の量は人によって捌ける上限が違います。上限を超えた入力は、集中以前の問題として処理系全体を圧迫します。「人が多い場所に行くと、家に帰って何もできない」は、感覚の過負荷という構造で読むと腑に落ちます。消耗の原因が分かれば、避ける・減らす・回復する、という設計が可能になります。</p>
-
-  <h3>核心4｜集中の曲線 — ピークと谷は誰にでもある</h3>
-  <p>集中力は一定ではなく、一日の中で曲線を描きます。特性のある脳では、この曲線の振れ幅が大きくなりがちです。ピークの時間に何を置き、谷の時間に何を置かないか。その配分の設計だけで、同じ一日がまるで違って見えます。「できる時間帯の自分」と「できない時間帯の自分」の落差に苦しむのは、曲線の存在を知らないまま、平らな前提で評価されているからです。</p>
-</section>
-
-<section>
-  <h2>7つの視点チェック</h2>
-  <p>診断ではありません。日常で「引っかかり」が出やすい場面を7つの視点で眺め、自分の傾向を言葉にするための教育ツールです。当てはまるものにチェックしてください。</p>
-  <form id="checkForm">
-    <label class="q"><input type="checkbox" value="0">集中できる時間帯と、急に電池が切れる時間帯の落差が大きい</label>
-    <label class="q"><input type="checkbox" value="1">音・光・人の多さなど、感覚の入力が多い場面で消耗しやすい</label>
-    <label class="q"><input type="checkbox" value="2">頭の中では分かっているのに、言葉や行動として「出てこない」ことがある</label>
-    <label class="q"><input type="checkbox" value="3">手順が決まっている作業より、全体像が見える作業のほうが力を出せる</label>
-    <label class="q"><input type="checkbox" value="4">会話の「空気を読む」要求が高い場面で、後から疲れがどっと来る</label>
-    <label class="q"><input type="checkbox" value="5">興味のあることには長時間没頭できるが、切り替えが苦しい</label>
-    <label class="q"><input type="checkbox" value="6">「普通はこうする」という前提が共有されない場面で、すれ違いが起きやすい</label>
-    <button type="submit" class="btn">傾向を眺める</button>
-  </form>
-  <div id="result"></div>
-  <p class="mut">※ 結果は医学的な判定ではなく、自分の傾向を眺めるための目安です。入力内容はこのブラウザの中だけで処理され、送信されません。</p>
-</section>
-
-<section>
-  <h2>学びの進み方</h2>
-  <p>まずは上の読み物とチェックで、自分の構造の「あたり」をつけること。次に、7日間だけ自分の集中曲線と疲労の出方を記録してみてください。記録は判定のためではなく、配分を設計するための材料です。核心が見えてくると、「自分はダメだ」という物語は、「ここの構造がこうなっている」という理解に置き換わっていきます。</p>
-  <p class="quiet">長編の読み物は <a href="https://note.com/projectbase" target="_blank" rel="noopener">note</a> に置いてあります。更新は <a href="https://x.com/h3fzfc" target="_blank" rel="noopener">X</a> と <a href="https://lin.ee/XTt5vTX" target="_blank" rel="noopener">LINE</a> で静かにお知らせします。</p>
-</section>
-
+  <section class="card">
+    <h2 data-ja="自分の傾向を眺める" data-en="Look at your own tendencies">自分の傾向を眺める</h2>
+    <p data-ja="7つの視点チェックは、診断ではなく、日常の引っかかりを言葉にするための教育ツールです。" data-en="The 7-point check is not a diagnosis. It is an educational tool for putting everyday friction into words.">7つの視点チェックは、診断ではなく、日常の引っかかりを言葉にするための教育ツールです。</p>
+    <a class="btn" href="check.html" data-ja="チェックを始める" data-en="Start the check">チェックを始める</a>
+    <p class="quiet" style="margin-top:18px"><span data-ja="長編の読み物は " data-en="Long-form reading lives on ">長編の読み物は </span><a href="https://note.com/projectbase" target="_blank" rel="noopener">note</a><span data-ja=" に置いてあります。更新は " data-en=". Updates via "> に置いてあります。更新は </span><a href="https://x.com/h3fzfc" target="_blank" rel="noopener">X</a><span data-ja=" と " data-en=" and "> と </span><a href="https://lin.ee/XTt5vTX" target="_blank" rel="noopener">LINE</a><span data-ja=" で静かにお知らせします。" data-en=", quietly."> で静かにお知らせします。</span></p>
+  </section>
 </main>
 <footer>
   NEUROBASE — Developmental Traits &amp; Research（発達障害プロジェクトベース）<br>
-  本サイトの内容は教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。
+  <span data-ja="本サイトの内容は教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。" data-en="This site is for education and information only — not medical diagnosis, treatment, or advice.">本サイトの内容は教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。</span>
 </footer>
 <script>
-var READINGS=[
- "集中のピークと谷: 落差は「配分の構造」として読めます。読み物の核心4（集中の曲線）からどうぞ。",
- "感覚の入力と消耗: 入力の量そのものが負荷になる構造は、核心3（感覚と消耗）で扱っています。",
- "出力の詰まり:「考えているのに出てこない」は、核心2（出力の詰まり）のテーマです。",
- "全体像から入る処理: 部分の手順より全体の構造で理解する脳の癖は、弱点であると同時に読み解く力の源でもあります。",
- "会話と空気読みのコスト: 見えない処理コストが疲労になる仕組みは、核心1（疲労の正体）で説明しています。",
- "没頭と切り替え: 深く入れる力と、切り替えの重さは同じ構造の裏表です。",
- "前提のすれ違い:「普通」の前提が共有されないとき、問題は個人ではなく前提の側にもあります。"
-];
-document.getElementById('checkForm').addEventListener('submit',function(e){
-  e.preventDefault();
-  var boxes=document.querySelectorAll('#checkForm input:checked');
-  var box=document.getElementById('result');
-  if(boxes.length===0){box.style.display='block';box.innerHTML='<strong>チェックがありません。</strong> 引っかかりを感じる場面から1つ選んでみてください。';return;}
-  var html='<strong>あなたの傾向メモ（'+boxes.length+'件）</strong><ul>';
-  boxes.forEach(function(b){html+='<li>'+READINGS[parseInt(b.value,10)]+'</li>';});
-  html+='</ul><p>これは判定ではなく、自分の構造を眺めるための目安です。</p>';
-  box.style.display='block';box.innerHTML=html;
-});
+fetch('news.json').then(function(r){return r.json();}).then(function(items){
+  var box=document.getElementById('newsLatest');
+  items.slice(0,3).forEach(function(n){
+    var d=document.createElement('div'); d.className='newsitem';
+    d.innerHTML='<div class="date">'+n.date+'</div><div><a href="'+n.url+'" target="_blank" rel="noopener">'+n.title_ja+'</a></div><div>'+n.summary_ja+'</div><div class="src">出典: '+n.source+'</div>';
+    box.appendChild(d);
+  });
+}).catch(function(){});
 </script>
 </body>
 </html>

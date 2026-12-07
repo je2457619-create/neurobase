@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>制度と調査の動き｜NEUROBASE</title>
+<meta name="description" content="発達特性と制度・調査に関する公的機関の公表を、出典つきで静かにまとめます。">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">NEUROBASE</a>
+    <nav>
+      <a href="core.html" data-ja="脳の核心" data-en="The Core">脳の核心</a>
+      <a href="check.html" data-ja="7つの視点チェック" data-en="7-Point Check">7つの視点チェック</a>
+      <a href="news.html" data-ja="制度と調査の動き" data-en="Policy &amp; Research">制度と調査の動き</a>
+      <a href="about.html" data-ja="このサイトについて" data-en="About">このサイトについて</a>
+    </nav>
+    <button class="langbtn" id="langToggle">EN</button>
+  </div>
+</header>
+<main>
+<article class="card">
+<h2 data-ja="制度と調査の動き" data-en="Policy &amp; research updates">制度と調査の動き</h2>
+<p data-ja="発達特性と制度・調査に関する公的機関の公表を、出典つきでまとめます。出典は公的機関・一次情報のみ。要約は事実の範囲に留め、医療助言は含みません。未確認情報は載せません。" data-en="Official announcements on developmental traits, systems and surveys — primary sources only. Summaries stay within the facts and contain no medical advice. Unverified information is not posted.">発達特性と制度・調査に関する公的機関の公表を、出典つきでまとめます。出典は公的機関・一次情報のみ。要約は事実の範囲に留め、医療助言は含みません。未確認情報は載せません。</p>
+<div id="newsList"></div>
+</article>
+</main>
+<footer>
+  NEUROBASE — Developmental Traits &amp; Research（発達障害プロジェクトベース）<br>
+  <span data-ja="本サイトの内容は教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。" data-en="This site is for education and information only — not medical diagnosis, treatment, or advice.">本サイトの内容は教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。</span>
+</footer>
+<script>
+fetch('news.json').then(function(r){return r.json();}).then(function(items){
+  var box=document.getElementById('newsList');
+  var en=document.documentElement.lang==='en';
+  items.forEach(function(n){
+    var d=document.createElement('div'); d.className='newsitem';
+    d.innerHTML='<div class="date">'+n.date+'</div><div><a href="'+n.url+'" target="_blank" rel="noopener">'+(en?n.title_en:n.title_ja)+'</a></div><div>'+(en?n.summary_en:n.summary_ja)+'</div><div class="src">出典 / Source: '+n.source+'</div>';
+    box.appendChild(d);
+  });
+}).catch(function(){ document.getElementById('newsList').innerHTML='<p>読み込みに失敗しました。</p>'; });
+</script>
+</body>
+</html>

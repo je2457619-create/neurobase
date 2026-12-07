@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7つの視点チェック｜NEUROBASE</title>
+<meta name="description" content="診断ではなく、日常の引っかかりを言葉にするための教育ツールです。">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/i18n.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">NEUROBASE</a>
+    <nav>
+      <a href="core.html" data-ja="脳の核心" data-en="The Core">脳の核心</a>
+      <a href="check.html" data-ja="7つの視点チェック" data-en="7-Point Check">7つの視点チェック</a>
+      <a href="news.html" data-ja="制度と調査の動き" data-en="Policy &amp; Research">制度と調査の動き</a>
+      <a href="about.html" data-ja="このサイトについて" data-en="About">このサイトについて</a>
+    </nav>
+    <button class="langbtn" id="langToggle">EN</button>
+  </div>
+</header>
+<main>
+<article class="card">
+<h2 data-ja="7つの視点チェック" data-en="The 7-point check">7つの視点チェック</h2>
+<p data-ja="診断ではありません。日常で「引っかかり」が出やすい場面を7つの視点で眺め、自分の傾向を言葉にするための教育ツールです。当てはまるものにチェックしてください。" data-en="This is not a diagnosis. It is an educational tool for viewing everyday friction from seven angles and putting your tendencies into words.">診断ではありません。日常で「引っかかり」が出やすい場面を7つの視点で眺め、自分の傾向を言葉にするための教育ツールです。当てはまるものにチェックしてください。</p>
+<form id="checkForm">
+<label class="q"><input type="checkbox" value="0">集中できる時間帯と、急に電池が切れる時間帯の落差が大きい</label>
+<label class="q"><input type="checkbox" value="1">音・光・人の多さなど、感覚の入力が多い場面で消耗しやすい</label>
+<label class="q"><input type="checkbox" value="2">頭の中では分かっているのに、言葉や行動として「出てこない」ことがある</label>
+<label class="q"><input type="checkbox" value="3">手順が決まっている作業より、全体像が見える作業のほうが力を出せる</label>
+<label class="q"><input type="checkbox" value="4">会話の「空気を読む」要求が高い場面で、後から疲れがどっと来る</label>
+<label class="q"><input type="checkbox" value="5">興味のあることには長時間没頭できるが、切り替えが苦しい</label>
+<label class="q"><input type="checkbox" value="6">「普通はこうする」という前提が共有されない場面で、すれ違いが起きやすい</label>
+<button type="submit" class="btn">傾向を眺める</button>
+</form>
+<div id="result"></div>
+<p class="mut">※ 結果は医学的な判定ではなく、自分の構造を眺めるための目安です。入力内容はこのブラウザの中だけで処理され、送信されません。</p>
+<div class="disc" data-ja="<strong>免責:</strong> 本ページは教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。体調や服薬に関する判断は、必ず主治医等の専門家にご相談ください。" data-en="<strong>Disclaimer:</strong> This page is for education and information only — not medical diagnosis, treatment, or advice. For decisions about your health or medication, always consult your doctor or another qualified professional."><strong>免責:</strong> 本ページは教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。体調や服薬に関する判断は、必ず主治医等の専門家にご相談ください。</div>
+</article>
+</main>
+<footer>
+  NEUROBASE — Developmental Traits &amp; Research（発達障害プロジェクトベース）<br>
+  <span data-ja="本サイトの内容は教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。" data-en="This site is for education and information only — not medical diagnosis, treatment, or advice.">本サイトの内容は教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。</span>
+</footer>
+<script>
+var READINGS=["核心4（集中の曲線）: 落差は「配分の構造」として読めます。", "核心3（感覚と消耗）: 入力の量そのものが負荷になる構造です。", "核心2（出力の詰まり）: 内省と出力の橋渡しのコストがテーマです。", "全体像から入る処理の癖は、弱点であると同時に読み解く力の源でもあります。", "核心1（疲労の正体）: 見えない処理コストが疲労になる仕組みです。", "没頭と切り替えの重さは、同じ構造の裏表です。", "前提のすれ違いは、個人だけでなく前提の側にも問題があります。"];
+document.getElementById('checkForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var boxes=document.querySelectorAll('#checkForm input:checked');
+  var box=document.getElementById('result');
+  if(boxes.length===0){box.style.display='block';box.innerHTML='<strong>チェックがありません。</strong> 引っかかりを感じる場面から1つ選んでみてください。';return;}
+  var html='<strong>あなたの傾向メモ（'+boxes.length+'件）</strong><ul>';
+  boxes.forEach(function(b){html+='<li>'+READINGS[parseInt(b.value,10)]+'</li>';});
+  html+='</ul><p>これは判定ではなく、自分の構造を眺めるための目安です。詳しくは <a href="core.html">脳の核心</a> の各ページへ。</p>';
+  box.style.display='block';box.innerHTML=html;
+});
+</script>
+</body>
+</html>
