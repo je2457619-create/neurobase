@@ -14,6 +14,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/design.css">
 <script src="assets/i18n.js"></script>
 <script src="assets/motion.js" defer></script>
 <script src="assets/metrics.js" defer></script>
@@ -27,6 +28,7 @@
     <nav>
       <a href="core.html">脳の核心</a>
       <a href="essence.html" data-ja="本質探究" data-en="Essence">本質探究</a>
+      <a href="brain3d.html" data-ja="3D脳" data-en="3D Brain">3D脳</a>
       <a href="brain.html">脳アトラス</a>
       <a href="graph.html">探究マップ</a>
       <a href="check.html">7つの視点チェック</a>
@@ -47,6 +49,16 @@
 <table class="cmp" id="dbTable">
 <tr><th>資料</th><th>発行主体</th><th>種別</th><th>要点</th></tr>
 <tr><td><a href="https://www8.cao.go.jp/shougai/whitepaper/r07hakusho/zenbun/pdf/s1-1.pdf" target="_blank" rel="noopener">令和7年版 障害者白書</a></td><td>内閣府</td><td>公的統計</td><td>障害のある人の現状と共生社会への取組の年次報告</td></tr><tr><td><a href="https://www.mext.go.jp/b_menu/houdou/2022/1421569_00005.htm" target="_blank" rel="noopener">通常学級の児童生徒に関する調査 (2022)</a></td><td>文部科学省</td><td>公的統計</td><td>著しい困難を示す小中学生 8.8%（推計、診断数ではない）</td></tr><tr><td><a href="https://www.mhlw.go.jp/" target="_blank" rel="noopener">生活のしづらさなどに関する調査 (令和4年)</a></td><td>厚生労働省</td><td>公的統計</td><td>発達障害の診断を受けた人 約87.2万人（推計）の出典</td></tr><tr><td><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/shougaishahukushi/hattatsu/gaiyo.html" target="_blank" rel="noopener">発達障害者支援施策の概要</a></td><td>厚生労働省</td><td>制度</td><td>支援センター・就労支援など制度の全体像</td></tr></table>
+<h3>外部の探究先 — 研究機関・一次情報への入口</h3>
+<table class="cmp">
+<tr><th>探究先</th><th>種別</th><th>何が見られるか</th></tr>
+<tr><td><a href="https://www.brain-map.org/" target="_blank" rel="noopener">Allen Brain Atlas</a></td><td>研究DB</td><td>遺伝子発現・結合・解剖を統合した脳の地図（Allen Institute）</td></tr>
+<tr><td><a href="https://www.brainfacts.org/3d-brain" target="_blank" rel="noopener">BrainFacts.org 3D Brain</a></td><td>教育</td><td>神経科学会による対話型3D脳モデル</td></tr>
+<tr><td><a href="https://3d.nih.gov/entries/3DPX-020959" target="_blank" rel="noopener">NIH 3D — 参照脳モデル</a></td><td>3D資産</td><td>Allen アトラス由来の141構造モデル（CC BY 4.0、出典表示で利用可）</td></tr>
+<tr><td><a href="https://github.com/google/neuroglancer" target="_blank" rel="noopener">Neuroglancer</a></td><td>可視化ツール</td><td>Google の WebGL ボリュームビューア（Apache-2.0）。実データの閲覧体験</td></tr>
+<tr><td><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubMed</a></td><td>論文DB</td><td>医学・生命科学の論文の一次検索</td></tr>
+<tr><td><a href="https://plato.stanford.edu/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy</a></td><td>哲学DB</td><td>意識・心・自由意志などの哲学論点の査読つき解説</td></tr>
+</table>
 <script>
 document.getElementById('dbSearch').addEventListener('input',function(e){
   var q=e.target.value.toLowerCase();

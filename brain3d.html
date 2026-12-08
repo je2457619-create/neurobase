@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D脳エクスプローラ｜NEUROBASE</title>
+<meta name="description" content="WebGLで回る立体の脳。ドラッグで回し、光る部位をタップして探索する。">
+<link rel="canonical" href="https://neurobase-lab.github.io/neurobase/brain3d.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NEUROBASE">
+<meta property="og:title" content="3D脳エクスプローラ｜NEUROBASE">
+<meta property="og:description" content="WebGLで回る立体の脳を探索する。">
+<meta property="og:url" content="https://neurobase-lab.github.io/neurobase/brain3d.html">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/motion.css">
+<link rel="stylesheet" href="assets/design.css">
+<script src="assets/i18n.js"></script>
+<script src="assets/motion.js" defer></script>
+<script src="assets/metrics.js" defer></script>
+<script src="assets/explore.js" defer></script>
+<script src="assets/v7.js" defer></script>
+<style>
+  #gl { width:100%; height:520px; border-radius:14px; background:radial-gradient(ellipse at 50% 40%, #0b1e3d 0%, #04070f 70%); display:block; touch-action:none; cursor:grab; }
+  #gl:active { cursor:grabbing; }
+  .glhint { text-align:center; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./assets/three.module.min.js" } }
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">NEUROBASE</a>
+    <nav>
+      <a href="core.html">脳の核心</a>
+      <a href="essence.html">本質探究</a>
+      <a href="brain.html">脳アトラス</a>
+      <a href="graph.html">探究マップ</a>
+      <a href="check.html">7つの視点チェック</a>
+      <a href="lab.html">ラボ</a>
+      <a href="library.html">ライブラリ</a>
+      <a href="research.html">研究と根拠</a>
+      <a href="news.html">制度と調査の動き</a>
+      <a href="about.html">このサイトについて</a>
+    </nav>
+    <button class="langbtn" id="langToggle">EN</button>
+  </div>
+</header>
+<main>
+<article class="card reveal">
+<h1>3D脳エクスプローラ</h1>
+<p>立体の脳を、ドラッグで回して探索します。光っている部位をタップ／クリックすると、その領域の役割と関連する読み物が開きます。宇宙の中に浮かぶ脳 — それは、まだ地図の途中にある未知の天体でもあります。</p>
+<canvas id="gl" role="img" aria-label="回転できる3Dの脳モデル"></canvas>
+<p class="mut glhint">ドラッグ: 回転 ／ ホイール・ピンチ: 拡大縮小 ／ 光る点: タップで部位情報</p>
+<div id="regionPanel" style="display:none;background:#0a1f1e;border:1px solid #134e4a;border-radius:10px;padding:16px;margin-top:14px"></div>
+<p class="mut">※ 本モデルは教育目的の模式的な可視化です（手続き生成の概形）。解剖学的に厳密なモデルで探究したい場合は、<a href="database.html">研究データベース</a>から Allen Brain Atlas や NIH 3D（CC BY）への外部リンクを用意しています。3D描画には Three.js（MIT License）を使用しています。</p>
+<div class="disc"><strong>免責:</strong> 本ページは教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。体調や服薬に関する判断は、必ず主治医等の専門家にご相談ください。</div>
+</article>
+</main>
+<footer>
+  NEUROBASE — Developmental Traits &amp; Research（発達障害プロジェクトベース）<br>
+  本サイトの内容は教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。
+</footer>
+<script type="module">
+import * as THREE from 'three';
+
+const REGIONS = {
+  frontal:   {name:'前頭前野', color:0x3b82f6, pos:[-0.55,0.35,0.95], info:'計画・判断・抑制など実行機能の中核とされる領域。段取りと切り替えの土台。', link:'core/steps.html'},
+  parietal:  {name:'頭頂葉', color:0x14b8a6, pos:[0.15,0.85,0.35], info:'感覚情報の統合と空間認知に関わる領域。入力の捌き方と関わる。', link:'core/senses.html'},
+  temporal:  {name:'側頭葉', color:0x8b5cf6, pos:[1.05,-0.25,0.45], info:'聴覚・言語・記憶の想起と関わる領域。言葉として「出てくる」回路の一部。', link:'core/output.html'},
+  limbic:    {name:'大脳辺縁系', color:0xf59e0b, pos:[0,0.05,0.35], info:'情動と記憶の形成に関わる領域群。疲労感や消耗の主観とも結びつく。', link:'core/fatigue.html'},
+  cerebellum:{name:'小脳', color:0xec4899, pos:[-0.35,-0.75,-0.95], info:'運動の調整で知られるが、認知や情動の調整への関与も研究されている領域。', link:'research.html'},
+  brainstem: {name:'脳幹', color:0x84cc16, pos:[0,-1.05,-0.25], info:'覚醒と自律機能の土台。集中の曲線（覚醒度）と深く関わる。', link:'core/curve.html'}
+};
+
+const canvas = document.getElementById('gl');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+} catch(e) {
+  document.querySelector('.glhint').textContent = 'このブラウザでは WebGL が使えませんでした。2D版の脳アトラスをご利用ください。';
+  throw e;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, 2, 0.1, 100);
+camera.position.set(0, 0.4, 4.4);
+
+const brain = new THREE.Group();
+scene.add(brain);
+
+/* --- brain point cloud: two hemispheres + cerebellum hint --- */
+function hemisphere(side){
+  const N = 2600, pos = new Float32Array(N*3), col = new Float32Array(N*3);
+  const c = new THREE.Color();
+  for(let i=0;i<N;i++){
+    const th = Math.acos(2*Math.random()-1), ph = Math.random()*Math.PI*2;
+    const r = 1 + (Math.random()-0.5)*0.07;
+    let x = Math.sin(th)*Math.cos(ph)*1.15*r, y = Math.cos(th)*0.88*r, z = Math.sin(th)*Math.sin(ph)*1.35*r;
+    x = Math.abs(x)*side + side*0.10; // split hemispheres with a midline gap
+    pos.set([x,y,z], i*3);
+    c.setHSL(0.58 + Math.random()*0.12, 0.75, 0.55 + Math.random()*0.18);
+    col.set([c.r,c.g,c.b], i*3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  g.setAttribute('color', new THREE.BufferAttribute(col,3));
+  return new THREE.Points(g, new THREE.PointsMaterial({size:0.022, vertexColors:true, transparent:true, opacity:0.85}));
+}
+brain.add(hemisphere(1)); brain.add(hemisphere(-1));
+
+/* cerebellum + brainstem hints */
+(function(){
+  const N=500, pos=new Float32Array(N*3);
+  for(let i=0;i<N;i++){
+    const th=Math.acos(2*Math.random()-1), ph=Math.random()*Math.PI*2;
+    pos.set([Math.sin(th)*Math.cos(ph)*0.45-0.1, Math.cos(th)*0.3-0.85, Math.sin(th)*Math.sin(ph)*0.4-1.05], i*3);
+  }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  brain.add(new THREE.Points(g, new THREE.PointsMaterial({size:0.02, color:0xf0abfc, transparent:true, opacity:0.8})));
+})();
+
+/* --- starfield --- */
+(function(){
+  const N=900, pos=new Float32Array(N*3);
+  for(let i=0;i<N;i++){
+    const r=14+Math.random()*22, th=Math.acos(2*Math.random()-1), ph=Math.random()*Math.PI*2;
+    pos.set([r*Math.sin(th)*Math.cos(ph), r*Math.cos(th), r*Math.sin(th)*Math.sin(ph)], i*3);
+  }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({size:0.09, color:0x9db8e8, transparent:true, opacity:0.75})));
+})();
+
+/* --- region nodes --- */
+const nodes = [];
+Object.entries(REGIONS).forEach(([key, r])=>{
+  const m = new THREE.Mesh(new THREE.SphereGeometry(0.085, 20, 20),
+    new THREE.MeshBasicMaterial({color:r.color}));
+  m.position.set(...r.pos); m.userData.key = key;
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(0.15, 20, 20),
+    new THREE.MeshBasicMaterial({color:r.color, transparent:true, opacity:0.22}));
+  halo.position.copy(m.position);
+  brain.add(halo); brain.add(m); nodes.push(m);
+});
+
+/* --- interaction: drag rotate / wheel zoom / click nodes --- */
+let dragging=false, moved=0, px=0, py=0, velY=0.004;
+canvas.addEventListener('pointerdown', e=>{ dragging=true; moved=0; px=e.clientX; py=e.clientY; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e=>{
+  if(!dragging) return;
+  const dx=e.clientX-px, dy=e.clientY-py; moved+=Math.abs(dx)+Math.abs(dy);
+  brain.rotation.y += dx*0.008; brain.rotation.x += dy*0.005;
+  brain.rotation.x = Math.max(-1.1, Math.min(1.1, brain.rotation.x));
+  velY = dx*0.008; px=e.clientX; py=e.clientY;
+});
+canvas.addEventListener('pointerup', e=>{
+  dragging=false;
+  if(moved < 6) pick(e);
+});
+canvas.addEventListener('wheel', e=>{
+  e.preventDefault();
+  camera.position.z = Math.max(2.6, Math.min(7, camera.position.z + e.deltaY*0.003));
+}, {passive:false});
+
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+function pick(e){
+  const rect = canvas.getBoundingClientRect();
+  ptr.x = ((e.clientX-rect.left)/rect.width)*2-1;
+  ptr.y = -((e.clientY-rect.top)/rect.height)*2+1;
+  ray.setFromCamera(ptr, camera);
+  const hit = ray.intersectObjects(nodes)[0];
+  if(!hit) return;
+  const r = REGIONS[hit.object.userData.key];
+  const panel = document.getElementById('regionPanel');
+  panel.innerHTML = '<strong>'+r.name+'</strong><p>'+r.info+'</p><p><a href="'+r.link+'">関連する読み物へ →</a></p><p class="mut">※ 一般向けの簡略化した説明です。医学的な判定には使えません。</p>';
+  panel.style.display='block';
+  if(window.__nbTrack) window.__nbTrack('brain3d_node', hit.object.userData.key);
+}
+
+function resize(){
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w/h; camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize); resize();
+
+const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function loop(t){
+  requestAnimationFrame(loop);
+  if(!dragging && !REDUCED){ brain.rotation.y += velY*0.4 + 0.0016; }
+  const s = 1 + Math.sin(t*0.0022)*0.05;
+  nodes.forEach(n=>n.scale.setScalar(s));
+  renderer.render(scene, camera);
+})(0);
+</script>
+</body>
+</html>
