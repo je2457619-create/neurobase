@@ -7,3 +7,6 @@
 h1{background:linear-gradient(92deg,#eaf3ff 30%,#7dd3fc 70%,#2dd4bf);-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn{box-shadow:0 6px 20px rgba(45,212,191,.22)}
 .ad-slot{opacity:.55}
+/* v8.1 contrast audit: diagram labels always light on dark */
+.diagram text{fill:#eaf3ff}
+svg text{fill:#eaf3ff}
