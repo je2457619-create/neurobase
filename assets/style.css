@@ -55,3 +55,7 @@ table.cmp th,table.cmp td{border:1px solid var(--line);padding:10px 12px;text-al
 table.cmp th{background:var(--card2);color:#fff}
 .price{color:var(--amber);font-weight:800}
 :focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+.depth a.lv{text-decoration:none;cursor:pointer}
+.depth a.lv:hover{border-color:#2dd4bf;color:var(--ink)}
+html{scroll-behavior:smooth}
