@@ -1,0 +1,9 @@
+/* NEUROBASE v8 design layer — depth, glow, cosmic accents (additive only) */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:120%;background:radial-gradient(closest-side,rgba(45,212,191,.16),transparent 70%),radial-gradient(closest-side at 80% 20%,rgba(124,58,237,.14),transparent 70%);pointer-events:none}
+.card{box-shadow:0 10px 34px rgba(0,0,0,.42), inset 0 1px 0 rgba(148,197,255,.06)}
+.tile{transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease}
+.tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 0 1px rgba(45,212,191,.25)}
+h1{background:linear-gradient(92deg,#eaf3ff 30%,#7dd3fc 70%,#2dd4bf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{box-shadow:0 6px 20px rgba(45,212,191,.22)}
+.ad-slot{opacity:.55}
