@@ -35,3 +35,13 @@ h2{font-size:clamp(20px,4vw,27px)}
 .diagram{filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
 .btn,.chip,.lv{min-height:40px}
 .chip{display:inline-flex;align-items:center}
+
+/* ---- v10: library layer bands + glossary cards ---- */
+.tile.lay-deep{border-left:4px solid #a855f7;box-shadow:inset 0 0 24px rgba(168,85,247,.07)}
+.tile.lay-mid{border-left:4px solid #2dd4bf;box-shadow:inset 0 0 24px rgba(45,212,191,.06)}
+.tile.lay-entry{border-left:4px solid #38bdf8;box-shadow:inset 0 0 24px rgba(56,189,248,.06)}
+.price{font-size:19px;font-weight:800;color:#fbbf24}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.gloss{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:linear-gradient(165deg,var(--card2),transparent 140%)}
+.gloss dt{font-weight:800;color:var(--teal);margin-bottom:6px;font-size:16px}
+.gloss dd{margin:0;font-size:14px}
