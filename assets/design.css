@@ -10,3 +10,28 @@ h1{background:linear-gradient(92deg,#eaf3ff 30%,#7dd3fc 70%,#2dd4bf);-webkit-bac
 /* v8.1 contrast audit: diagram labels always light on dark */
 .diagram text{fill:#eaf3ff}
 svg text{fill:#eaf3ff}
+
+/* ---- v9 mobile & polish layer ---- */
+@media (max-width:760px){
+  .nav nav{display:flex;overflow-x:auto;gap:14px;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav nav::-webkit-scrollbar{display:none}
+  .nav nav a{white-space:nowrap;font-size:14px;padding:8px 2px}
+  #netCanvas{height:250px}
+  #gl{height:400px}
+  .card{padding:20px 16px}
+  .bigstat .n{font-size:24px}
+}
+table.cmp{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#134e4a,#2dd4bf)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#2dd4bf;border:3px solid #0a1424;box-shadow:0 0 12px rgba(45,212,191,.7);margin-top:-9px;cursor:pointer}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#134e4a}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#2dd4bf;border:3px solid #0a1424;box-shadow:0 0 12px rgba(45,212,191,.7);cursor:pointer}
+.sim .rval{display:inline-block;min-width:44px;text-align:center;background:#12233f;border:1px solid #2b4a73;border-radius:8px;padding:1px 8px;margin-left:8px;color:#2dd4bf;font-weight:800}
+.opt{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer}
+.opt:active{border-color:var(--teal)}
+h1{font-size:clamp(26px,5.4vw,40px);line-height:1.25}
+h2{font-size:clamp(20px,4vw,27px)}
+.diagram{filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+.btn,.chip,.lv{min-height:40px}
+.chip{display:inline-flex;align-items:center}

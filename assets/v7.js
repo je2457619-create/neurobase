@@ -84,5 +84,14 @@
       });
     });
   }
-  document.addEventListener('DOMContentLoaded', function(){ progress(); bookmarkBtn(); bookmarkList(); board(); chipNav(); });
+  function rangeVals(){
+    document.querySelectorAll('.sim input[type=range], #traitMap input[type=range]').forEach(function(inp){
+      var lab = inp.closest('label') || inp.parentElement;
+      if(!lab || lab.querySelector('.rval')) return;
+      var v = document.createElement('span'); v.className='rval'; v.textContent = inp.value;
+      lab.appendChild(v);
+      inp.addEventListener('input', function(){ v.textContent = inp.value; });
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function(){ progress(); bookmarkBtn(); bookmarkList(); board(); chipNav(); rangeVals(); });
 })();
