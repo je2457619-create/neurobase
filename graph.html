@@ -20,6 +20,7 @@
 <script src="assets/metrics.js" defer></script>
 <script src="assets/explore.js" defer></script>
 <script src="assets/v7.js" defer></script>
+<script src="assets/d3.min.js" defer></script>
 </head>
 <body>
 <header class="site">
@@ -46,7 +47,41 @@
 <article class="card reveal">
 <h1>探究マップ — 知識グラフ</h1>
 <p>概念は孤立していません。疲労と出力、感覚と集中、意識とスペクトラム — 線でつながった概念同士を辿ると、理解は一枚の地図になります。ノードをクリックすると、その概念の専用ページへ進みます。</p>
-<svg class="diagram" viewBox="0 0 640 400" role="img" aria-label="知識グラフ"><line x1="90" y1="70" x2="300" y2="50" stroke="#3d5a86" stroke-width="1.4"/><line x1="300" y1="50" x2="520" y2="80" stroke="#3d5a86" stroke-width="1.4"/><line x1="90" y1="70" x2="120" y2="210" stroke="#3d5a86" stroke-width="1.4"/><line x1="120" y1="210" x2="330" y2="190" stroke="#3d5a86" stroke-width="1.4"/><line x1="330" y1="190" x2="540" y2="220" stroke="#3d5a86" stroke-width="1.4"/><line x1="300" y1="50" x2="330" y2="190" stroke="#3d5a86" stroke-width="1.4"/><line x1="220" y1="320" x2="120" y2="210" stroke="#3d5a86" stroke-width="1.4"/><line x1="220" y1="320" x2="450" y2="330" stroke="#3d5a86" stroke-width="1.4"/><line x1="450" y1="330" x2="540" y2="220" stroke="#3d5a86" stroke-width="1.4"/><line x1="520" y1="80" x2="540" y2="220" stroke="#3d5a86" stroke-width="1.4"/><line x1="90" y1="70" x2="220" y2="320" stroke="#3d5a86" stroke-width="1.4"/><line x1="330" y1="190" x2="450" y2="330" stroke="#3d5a86" stroke-width="1.4"/><a href="core/fatigue.html"><circle cx="90" cy="70" r="26" fill="#12325e" stroke="#2dd4bf"/><text x="90" y="75" text-anchor="middle" font-size="12" fill="#eaf3ff">疲労</text></a><a href="core/output.html"><circle cx="300" cy="50" r="26" fill="#12325e" stroke="#2dd4bf"/><text x="300" y="55" text-anchor="middle" font-size="12" fill="#eaf3ff">出力</text></a><a href="core/senses.html"><circle cx="520" cy="80" r="26" fill="#12325e" stroke="#2dd4bf"/><text x="520" y="85" text-anchor="middle" font-size="12" fill="#eaf3ff">感覚</text></a><a href="core/curve.html"><circle cx="120" cy="210" r="26" fill="#12325e" stroke="#2dd4bf"/><text x="120" y="215" text-anchor="middle" font-size="12" fill="#eaf3ff">集中</text></a><a href="core/steps.html"><circle cx="330" cy="190" r="26" fill="#12325e" stroke="#2dd4bf"/><text x="330" y="195" text-anchor="middle" font-size="12" fill="#eaf3ff">段取り</text></a><a href="core/switch.html"><circle cx="540" cy="220" r="26" fill="#12325e" stroke="#2dd4bf"/><text x="540" y="225" text-anchor="middle" font-size="12" fill="#eaf3ff">切替</text></a><a href="core/consciousness.html"><circle cx="220" cy="320" r="26" fill="#12325e" stroke="#2dd4bf"/><text x="220" y="325" text-anchor="middle" font-size="12" fill="#eaf3ff">意識</text></a><a href="core/spectrum.html"><circle cx="450" cy="330" r="26" fill="#12325e" stroke="#2dd4bf"/><text x="450" y="335" text-anchor="middle" font-size="12" fill="#eaf3ff">スペクトラム</text></a></svg>
+<div id="forceGraph" style="width:100%;height:440px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at 50% 45%, #0b1e3d 0%, #05080f 75%)"></div>
+<p class="mut">ノードはドラッグで動かせます。タップ／クリックでその概念のページへ。</p>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  if(!window.d3){ return; }
+  var nodes=[
+    {id:'疲労', href:'core/fatigue.html', x:90, y:70},{id:'出力', href:'core/output.html', x:300, y:50},
+    {id:'感覚', href:'core/senses.html', x:520, y:80},{id:'集中', href:'core/curve.html', x:120, y:210},
+    {id:'段取り', href:'core/steps.html', x:330, y:190},{id:'切替', href:'core/switch.html', x:540, y:220},
+    {id:'意識', href:'core/consciousness.html', x:220, y:320},{id:'スペクトラム', href:'core/spectrum.html', x:450, y:330}
+  ];
+  var links=[[0,1],[1,2],[0,3],[3,4],[4,5],[1,4],[6,3],[6,7],[7,5],[2,5],[0,6],[4,7]].map(function(p){ return {source:p[0], target:p[1]}; });
+  var box=document.getElementById('forceGraph');
+  var W=box.clientWidth||640, H=440;
+  var svg=d3.select(box).append('svg').attr('width','100%').attr('height',H).attr('viewBox','0 0 '+W+' '+H);
+  var sim=d3.forceSimulation(nodes)
+    .force('link', d3.forceLink(links).distance(130).strength(0.55))
+    .force('charge', d3.forceManyBody().strength(-260))
+    .force('center', d3.forceCenter(W/2, H/2))
+    .force('collide', d3.forceCollide(38));
+  var line=svg.selectAll('line').data(links).enter().append('line').attr('stroke','#3d5a86').attr('stroke-width',1.4);
+  var g=svg.selectAll('g').data(nodes).enter().append('g').style('cursor','pointer')
+    .call(d3.drag().on('start',function(e,d){ if(!e.active) sim.alphaTarget(0.3).restart(); d.fx=d.x; d.fy=d.y; })
+                   .on('drag',function(e,d){ d.fx=e.x; d.fy=e.y; })
+                   .on('end',function(e,d){ if(!e.active) sim.alphaTarget(0); d.fx=null; d.fy=null; }))
+    .on('click',function(e,d){ if(window.__nbTrack) window.__nbTrack('graph_node', d.id); location.href=d.href; });
+  g.append('circle').attr('r',27).attr('fill','#12325e').attr('stroke','#2dd4bf').attr('stroke-width',1.6);
+  g.append('text').attr('text-anchor','middle').attr('dy',4).attr('font-size',11.5).attr('fill','#eaf3ff').text(function(d){ return d.id; });
+  sim.on('tick', function(){
+    line.attr('x1',function(d){return d.source.x;}).attr('y1',function(d){return d.source.y;})
+        .attr('x2',function(d){return d.target.x;}).attr('y2',function(d){return d.target.y;});
+    g.attr('transform', function(d){ return 'translate('+d.x+','+d.y+')'; });
+  });
+});
+</script>
 <p>さらに深く: <a href="brain.html">脳アトラス</a>（部位から辿る）/ <a href="glossary.html">用語集</a>（言葉から辿る）/ <a href="frontier.html">フロンティア</a>（未解明領域へ）</p>
 <div class="disc"><strong>免責:</strong> 本ページは教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。体調や服薬に関する判断は、必ず主治医等の専門家にご相談ください。</div>
 </article>
