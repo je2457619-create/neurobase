@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/motion.css">
 <script src="assets/i18n.js"></script>
 <script src="assets/motion.js" defer></script>
+<script src="assets/metrics.js" defer></script>
 </head>
 <body>
 <header class="site">
@@ -24,6 +25,9 @@
     <nav>
       <a href="core.html" data-ja="脳の核心" data-en="The Core">脳の核心</a>
       <a href="check.html" data-ja="7つの視点チェック" data-en="7-Point Check">7つの視点チェック</a>
+      <a href="lab.html" data-ja="ラボ" data-en="Lab">ラボ</a>
+      <a href="library.html" data-ja="ライブラリ" data-en="Library">ライブラリ</a>
+      <a href="research.html" data-ja="研究と根拠" data-en="Evidence">研究と根拠</a>
       <a href="news.html" data-ja="制度と調査の動き" data-en="Policy &amp; Research">制度と調査の動き</a>
       <a href="about.html" data-ja="このサイトについて" data-en="About">このサイトについて</a>
     </nav>
@@ -32,7 +36,7 @@
 </header>
 <main>
 <article class="card reveal">
-<h2 data-ja="7つの視点チェック" data-en="The 7-point check">7つの視点チェック</h2>
+<h1 data-ja="7つの視点チェック" data-en="The 7-point check">7つの視点チェック</h1>
 <p data-ja="診断ではありません。日常で「引っかかり」が出やすい場面を7つの視点で眺め、自分の傾向を言葉にするための教育ツールです。当てはまるものにチェックしてください。" data-en="This is not a diagnosis. It is an educational tool for viewing everyday friction from seven angles and putting your tendencies into words.">診断ではありません。日常で「引っかかり」が出やすい場面を7つの視点で眺め、自分の傾向を言葉にするための教育ツールです。当てはまるものにチェックしてください。</p>
 <form id="checkForm">
 <label class="q"><input type="checkbox" value="0">集中できる時間帯と、急に電池が切れる時間帯の落差が大きい</label>
@@ -45,6 +49,11 @@
 <button type="submit" class="btn">傾向を眺める</button>
 </form>
 <div id="result"></div>
+<p id="shareResult" style="display:none;margin-top:12px">
+  <button class="btn sub" type="button" id="copyResult">結果をコピーする</button>
+  <a class="btn sub" id="xShare" href="#" target="_blank" rel="noopener">Xで共有する</a>
+  <span class="mut">※ 共有されるのは件数と傾向メモの見出しのみ。医学的な判定ではありません。</span>
+</p>
 <p class="mut">※ 結果は医学的な判定ではなく、自分の構造を眺めるための目安です。入力内容はこのブラウザの中だけで処理され、送信されません。</p>
 <div class="disc" data-ja="<strong>免責:</strong> 本ページは教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。体調や服薬に関する判断は、必ず主治医等の専門家にご相談ください。" data-en="<strong>Disclaimer:</strong> This page is for education and information only — not medical diagnosis, treatment, or advice. For decisions about your health or medication, always consult your doctor or another qualified professional."><strong>免責:</strong> 本ページは教育・情報提供を目的とし、医学的な診断・治療・助言ではありません。体調や服薬に関する判断は、必ず主治医等の専門家にご相談ください。</div>
 </article>
@@ -64,6 +73,11 @@ document.getElementById('checkForm').addEventListener('submit',function(e){
   boxes.forEach(function(b){html+='<li>'+READINGS[parseInt(b.value,10)]+'</li>';});
   html+='</ul><p>これは判定ではなく、自分の構造を眺めるための目安です。詳しくは <a href="core.html">脳の核心</a> の各ページへ。</p>';
   box.style.display='block';box.innerHTML=html;
+  var sh=document.getElementById('shareResult'); if(sh){sh.style.display='block';
+    var txt='NEUROBASE 7つの視点チェック: '+boxes.length+'件の傾向メモ — 診断ではなく、自分の構造を眺める目安です。';
+    var cp=document.getElementById('copyResult'); if(cp){cp.addEventListener('click',function(){ if(navigator.clipboard){navigator.clipboard.writeText(txt+' https://je2457619-create.github.io/neurobase/check.html');} cp.textContent='コピーしました'; });}
+    var xs=document.getElementById('xShare'); if(xs){xs.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent('https://je2457619-create.github.io/neurobase/check.html');}
+    if(window.__nbTrack){window.__nbTrack('check_complete', String(boxes.length));}}
 });
 </script>
 </body>

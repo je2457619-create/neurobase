@@ -1,15 +1,20 @@
-# NEUROBASE — Developmental Traits & Research
+# NEUROBASE サイト v5（収益型プラットフォーム刷新）
 
-発達障害プロジェクトベース（NEUROBASE）の公式ハブサイト。GitHub Pages で公開する静的サイトです。
+黒基調・研究機関的なデザインで全面刷新。v3/v4 の要件（複数ページ／日英切替／日次ニュース／SEO／広告枠／N/S・note最小化／免責／動的グラフィック）を継承し、収益と回遊の循環を設計した版。
 
-- 役割: 無料の案内ハブ（7つの視点チェック、学びの進み方、note 記事への導線、X / LINE への導線）
-- 決済: サイト内では行いません。購入は note（https://note.com/projectbase）側です
-- 免責: 本サイトの内容は教育・情報提供を目的としたもので、医学的な診断・治療・助言ではありません
+## ページと役割（全16ページ）
+- index: 集客の玄関。動く脳ネットワーク、階層（表層→中層→深層）の提示、統計の可視化
+- core.html + core/ 6ページ: 中層の読み物＋対話的図解（回遊の核）
+- lab.html: 参加型機能のハブ（チェック／シミュレーター／比較表／用語集への回遊）
+- check.html: 自己分析。結果はコピー・X共有可能（SNS拡散の起点）
+- compare.html / glossary.html: 比較・用語（検索需要と共有されやすさ）
+- research.html: 根拠レベルの区別（公的統計／研究知見／独自仮説）と参考文献 — 信頼の核
+- library.html: 収益導線。既存 note 有料記事8本（構造系のみ、薬主題は再構成完了まで除外）。決済は note 側
+- news.html + news.json: 日次ニュース（一次情報のみ、出典必須、鮮度演出禁止）
+- about.html: 立場と免責
 
-## 公開手順（アカウント確定後）
-1. NEUROBASE 専用 GitHub アカウントでリポジトリ `neurobase`（Public）を作成
-2. このフォルダの中身（index.html / README.md / .nojekyll）を push
-3. Settings → Pages → Source: Deploy from a branch / main / root を有効化
-4. 公開 URL（https://je2457619-create.github.io/neurobase/）を読み戻し検証: 表示、リンク（note / X / LINE）、免責表記、決済コードなし
+## 計測と改善
+assets/metrics.js: pageview / 内部クリック / note への遷移 / チェック完了を日別集計（既定は端末内のみ、外部接続は承認制）。運用手順は OPS.md、ニュース手順は ../site-v3/NEWS-OPS.md を継承。
 
-GitHub アカウント: je2457619-create（je2457619@gmail.com、NEUROBASE 専用）
+## 承認制のまま（未実施）
+広告サービスの申込、アフィリエイトの新規申込、決済設定の変更、有料契約 — いずれも Praxis 承認が前提。現状は予約枠と導線のみ。
