@@ -18,6 +18,7 @@
 <script src="assets/motion.js" defer></script>
 <script src="assets/metrics.js" defer></script>
 <script src="assets/explore.js" defer></script>
+<script src="assets/v7.js" defer></script>
 </head>
 <body>
 <header class="site">
@@ -26,6 +27,7 @@
     <nav>
       <a href="core.html" data-ja="脳の核心" data-en="The Core">脳の核心</a>
       <a href="check.html" data-ja="7つの視点チェック" data-en="7-Point Check">7つの視点チェック</a>
+      <a href="essence.html" data-ja="本質探究" data-en="Essence">本質探究</a>
       <a href="brain.html" data-ja="脳アトラス" data-en="Brain Atlas">脳アトラス</a>
       <a href="graph.html" data-ja="探究マップ" data-en="Knowledge Map">探究マップ</a>
       <a href="lab.html" data-ja="ラボ" data-en="Lab">ラボ</a>
@@ -46,7 +48,7 @@
 </header>
 <main>
   <div class="depth" aria-label="コンテンツの階層">
-      <span class="lv on">表層 — 触れる・測る</span><span class="lv">中層 — 構造を読む</span><span class="lv">深層 — 根拠と仮説</span>
+      <a class="lv on" href="#layer-surface">表層 — 触れる・測る</a><a class="lv" href="#layer-middle">中層 — 構造を読む</a><a class="lv" href="frontier.html">深層 — 根拠と仮説</a>
     </div>
     <section class="card reveal">
     <h2 data-ja="このサイトの立場" data-en="Our stance">このサイトの立場</h2>
@@ -62,7 +64,7 @@
   </section>
 
   <section class="card reveal">
-    <h2 data-ja="脳の核心を読む" data-en="Read the core">脳の核心を読む</h2>
+    <h2 id="layer-middle" data-ja="脳の核心を読む" data-en="Read the core">脳の核心を読む</h2>
     <div class="grid">
       <a class="tile" href="core/fatigue.html"><div class="t" data-ja="核心1｜疲労の正体" data-en="Core 1 — The nature of fatigue">核心1｜疲労の正体</div><p data-ja="「頑張り」が足りないのではない。制御コストという構造で疲労を読む。" data-en="Not a lack of effort. Reading fatigue as a structure of control costs.">「頑張り」が足りないのではない。制御コストという構造で疲労を読む。</p></a>
       <a class="tile" href="core/output.html"><div class="t" data-ja="核心2｜出力の詰まり" data-en="Core 2 — The output bottleneck">核心2｜出力の詰まり</div><p data-ja="考えているのに、出てこない。内省と出力の橋渡しの構造。" data-en="Thinking, yet nothing comes out. The bridge between reflection and output.">考えているのに、出てこない。内省と出力の橋渡しの構造。</p></a>
@@ -72,7 +74,7 @@
   </section>
 
   <section class="card reveal">
-    <h2 data-ja="ラボ — 触って理解する" data-en="The Lab — learn by touching">ラボ — 触って理解する</h2>
+    <h2 id="layer-surface" data-ja="ラボ — 触って理解する" data-en="The Lab — learn by touching">ラボ — 触って理解する</h2>
     <p>読むだけでは届かない層があります。シミュレーターと比較表で、自分の構造を操作しながら理解する場所です。</p>
     <div class="grid">
       <a class="tile" href="lab.html"><div class="t">シミュレーター集</div><p>制御コスト、感覚負荷、集中曲線 — 触れる図解の一覧へ。</p></a>
