@@ -59,8 +59,10 @@
       entries.forEach(function(en){
         if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
       });
-    },{threshold:0.12});
+    },{threshold:0.05, rootMargin:'0px 0px -4% 0px'});
     els.forEach(function(e){ io.observe(e); });
+    // revealFallback: huge elements may never cross the threshold on narrow viewports
+    setTimeout(function(){ els.forEach(function(e){ e.classList.add('in'); }); }, 1600);
   }
 
   /* ---------- Interactive: control-cost meter (fatigue) ---------- */

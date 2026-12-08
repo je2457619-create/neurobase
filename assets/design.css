@@ -13,7 +13,7 @@ svg text{fill:#eaf3ff}
 
 /* ---- v9 mobile & polish layer ---- */
 @media (max-width:760px){
-  .nav nav{display:flex;overflow-x:auto;gap:14px;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:14px;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .nav nav::-webkit-scrollbar{display:none}
   .nav nav a{white-space:nowrap;font-size:14px;padding:8px 2px}
   #netCanvas{height:250px}
