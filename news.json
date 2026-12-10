@@ -1,5 +1,25 @@
 [
   {
+    "date": "2026-12-09",
+    "source": "World Journal of Clinical Pediatrics (PubMed レコード)",
+    "summary_en": "An observational study published in the World Journal of Clinical Pediatrics on December 9, 2026 analysed 120 specialist prescriptions for assistive devices (communication and mobility aids) for children and adolescents with autism spectrum disorder in a metropolitan area of Southern Italy. Prescription rates peaked at ages 7 and 10, and device allocation was reported to be guided by functional needs rather than age. The study examines prescription patterns; it does not evaluate or recommend specific devices.",
+    "summary_ja": "World Journal of Clinical Pediatrics に2026年12月9日付で掲載された観察研究です。南イタリアの都市圏で、自閉スペクトラム症のある子ども・青少年への支援機器（コミュニケーション補助機器と移動補助機器）に関する専門医の処方120件を分析したところ、処方が多かった年齢は7歳と10歳で、機器の割り当ては年齢よりも機能面のニーズと関連していたと報告されています。これは処方パターンを調べた研究であり、特定の機器の効果や推奨を示すものではありません。",
+    "title_en": "Study analyses assistive device prescriptions for children and adolescents with autism spectrum disorder",
+    "title_ja": "自閉スペクトラム症のある子どもへの支援機器の処方実態を分析した研究が公表されました",
+    "url": "https://pubmed.ncbi.nlm.nih.gov:443/42964671",
+    "stage": "研究公表"
+  },
+  {
+    "date": "2026-12-09",
+    "source": "Frontiers in Oral Health",
+    "summary_en": "A cross-sectional study published in Frontiers in Oral Health on December 9, 2026 examined the Parental Stress Scale in 399 Lithuanian mothers of children with autism spectrum disorder aged 2–18. A two-factor structure (burden and satisfaction) was supported, and only the burden factor statistically mediated the association between the child's ASD severity and parent-reported dental health. Note that dental health was based on parent reports, not clinical dental examinations.",
+    "summary_ja": "Frontiers in Oral Health に2026年12月9日付で掲載された横断研究です。リトアニアで、2〜18歳の自閉スペクトラム症のある子どもの母親399人を対象に養育ストレス尺度を検証したところ、「負担」と「満足」の2因子構造が確認され、このうち負担の因子だけが、子どもの特性の程度と保護者が評価した子どもの歯の健康との関連を統計的に媒介していたと報告されています。なお、歯の健康は臨床的な歯科検査ではなく保護者の評価に基づくものである点に注意が必要です。",
+    "title_en": "Study examines parental burden, autism severity and parent-reported dental health in children",
+    "title_ja": "養育者の負担感と、自閉スペクトラム症のある子どもの歯の健康（保護者評価）の関連を検討した研究が公表されました",
+    "url": "https://www.frontiersin.org/journals/oral-health/articles/10.3389/froh.2026.1951275/full",
+    "stage": "研究公表"
+  },
+  {
     "date": "2025-06",
     "source": "内閣府『令和7年版 障害者白書』",
     "summary_en": "The Cabinet Office published its annual White Paper on Persons with Disabilities (FY2025 edition), a primary source summarizing the current situation of people with disabilities, including developmental disabilities, and government measures toward an inclusive society.",
